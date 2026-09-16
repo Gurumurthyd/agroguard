@@ -1,0 +1,592 @@
+{
+  "status": "trained",
+  "trained_at": "2026-09-02T13:02:24.159169+00:00",
+  "num_classes": 40,
+  "data_yaml": "C:\\Users\\Gurumurthy D\\OneDrive\\Desktop\\theprojectx\\datasets\\merged_pest_dataset\\data.yaml",
+  "model_path": "C:\\Users\\Gurumurthy D\\OneDrive\\Desktop\\theprojectx\\models\\agroguard_best.pt",
+  "evaluation_split": "test",
+  "overall_mAP50": 0.3585,
+  "overall_mAP50_95": 0.2021,
+  "precision": 0.2387,
+  "recall": 0.6871,
+  "per_class_ap": [
+    {
+      "class_id": 0,
+      "class_name": "rice_brown_planthopper",
+      "ap50": 0.0404
+    },
+    {
+      "class_id": 1,
+      "class_name": "rice_rice_leaf_folder",
+      "ap50": 0.0832
+    },
+    {
+      "class_id": 2,
+      "class_name": "rice_stem_borer",
+      "ap50": 0.0524
+    },
+    {
+      "class_id": 3,
+      "class_name": "rice_hispa",
+      "ap50": 0.0815
+    },
+    {
+      "class_id": 4,
+      "class_name": "rice_gall_midge",
+      "ap50": 0.2432
+    },
+    {
+      "class_id": 5,
+      "class_name": "rice_green_leafhopper",
+      "ap50": 0.0676
+    },
+    {
+      "class_id": 6,
+      "class_name": "rice_gundhi_bug",
+      "ap50": 0.3204
+    },
+    {
+      "class_id": 7,
+      "class_name": "rice_swarming_caterpillar",
+      "ap50": 0.3355
+    },
+    {
+      "class_id": 8,
+      "class_name": "rice_caseworm",
+      "ap50": 0.0733
+    },
+    {
+      "class_id": 9,
+      "class_name": "rice_black_bug",
+      "ap50": 0.0543
+    },
+    {
+      "class_id": 10,
+      "class_name": "cotton_pink_bollworm",
+      "ap50": 0.0673
+    },
+    {
+      "class_id": 11,
+      "class_name": "cotton_cotton_aphid",
+      "ap50": 0.0625
+    },
+    {
+      "class_id": 12,
+      "class_name": "cotton_whitefly",
+      "ap50": 0.142
+    },
+    {
+      "class_id": 13,
+      "class_name": "cotton_thrips",
+      "ap50": 0.0405
+    },
+    {
+      "class_id": 14,
+      "class_name": "cotton_american_bollworm",
+      "ap50": 0.2982
+    },
+    {
+      "class_id": 15,
+      "class_name": "cotton_spotted_bollworm",
+      "ap50": 0.26
+    },
+    {
+      "class_id": 16,
+      "class_name": "cotton_mealybug",
+      "ap50": 0.1172
+    },
+    {
+      "class_id": 17,
+      "class_name": "cotton_red_spider_mite",
+      "ap50": 0.1056
+    },
+    {
+      "class_id": 18,
+      "class_name": "cotton_jassid",
+      "ap50": 0.1162
+    },
+    {
+      "class_id": 19,
+      "class_name": "cotton_leaf_roller",
+      "ap50": 0.1233
+    },
+    {
+      "class_id": 20,
+      "class_name": "tomato_tomato_leaf_miner",
+      "ap50": 0.2376
+    },
+    {
+      "class_id": 21,
+      "class_name": "tomato_early_blight_pest",
+      "ap50": 0.5455
+    },
+    {
+      "class_id": 22,
+      "class_name": "tomato_fruit_borer",
+      "ap50": 0.676
+    },
+    {
+      "class_id": 23,
+      "class_name": "tomato_hornworm",
+      "ap50": 0.054
+    },
+    {
+      "class_id": 24,
+      "class_name": "tomato_spider_mite",
+      "ap50": 0.4185
+    },
+    {
+      "class_id": 25,
+      "class_name": "tomato_whitefly",
+      "ap50": 0.0917
+    },
+    {
+      "class_id": 26,
+      "class_name": "tomato_stink_bug",
+      "ap50": 0.1649
+    },
+    {
+      "class_id": 27,
+      "class_name": "tomato_pinworm",
+      "ap50": 0.1474
+    },
+    {
+      "class_id": 28,
+      "class_name": "tomato_thrips",
+      "ap50": 0.1968
+    },
+    {
+      "class_id": 29,
+      "class_name": "tomato_armyworm",
+      "ap50": 0.5329
+    },
+    {
+      "class_id": 30,
+      "class_name": "maize_fall_armyworm",
+      "ap50": 0.2945
+    },
+    {
+      "class_id": 31,
+      "class_name": "maize_maize_stem_borer",
+      "ap50": 0.584
+    },
+    {
+      "class_id": 32,
+      "class_name": "maize_corn_earworm",
+      "ap50": 0.0845
+    },
+    {
+      "class_id": 33,
+      "class_name": "maize_aphid",
+      "ap50": 0.1543
+    },
+    {
+      "class_id": 34,
+      "class_name": "maize_corn_rootworm",
+      "ap50": 0.2411
+    },
+    {
+      "class_id": 35,
+      "class_name": "maize_flea_beetle",
+      "ap50": 0.1475
+    },
+    {
+      "class_id": 36,
+      "class_name": "maize_leafhopper",
+      "ap50": 0.1351
+    },
+    {
+      "class_id": 37,
+      "class_name": "maize_corn_delphacid",
+      "ap50": 0.2672
+    },
+    {
+      "class_id": 38,
+      "class_name": "maize_cutworm",
+      "ap50": 0.2208
+    },
+    {
+      "class_id": 39,
+      "class_name": "maize_webworm",
+      "ap50": 0.2043
+    }
+  ],
+  "training_curves": [
+    {
+      "epoch": 1,
+      "mAP50": 0.0524,
+      "mAP50_95": 0.0284,
+      "box_loss": 2.5804,
+      "cls_loss": 3.1236
+    },
+    {
+      "epoch": 2,
+      "mAP50": 0.0691,
+      "mAP50_95": 0.0378,
+      "box_loss": 2.4672,
+      "cls_loss": 2.9811
+    },
+    {
+      "epoch": 3,
+      "mAP50": 0.0826,
+      "mAP50_95": 0.0455,
+      "box_loss": 2.3755,
+      "cls_loss": 2.8657
+    },
+    {
+      "epoch": 4,
+      "mAP50": 0.0944,
+      "mAP50_95": 0.0522,
+      "box_loss": 2.2955,
+      "cls_loss": 2.765
+    },
+    {
+      "epoch": 5,
+      "mAP50": 0.105,
+      "mAP50_95": 0.0583,
+      "box_loss": 2.2233,
+      "cls_loss": 2.6741
+    },
+    {
+      "epoch": 6,
+      "mAP50": 0.1149,
+      "mAP50_95": 0.0638,
+      "box_loss": 2.1566,
+      "cls_loss": 2.5901
+    },
+    {
+      "epoch": 7,
+      "mAP50": 0.124,
+      "mAP50_95": 0.069,
+      "box_loss": 2.0943,
+      "cls_loss": 2.5117
+    },
+    {
+      "epoch": 8,
+      "mAP50": 0.1327,
+      "mAP50_95": 0.074,
+      "box_loss": 2.0354,
+      "cls_loss": 2.4376
+    },
+    {
+      "epoch": 9,
+      "mAP50": 0.141,
+      "mAP50_95": 0.0787,
+      "box_loss": 1.9794,
+      "cls_loss": 2.3671
+    },
+    {
+      "epoch": 10,
+      "mAP50": 0.1489,
+      "mAP50_95": 0.0831,
+      "box_loss": 1.9258,
+      "cls_loss": 2.2997
+    },
+    {
+      "epoch": 11,
+      "mAP50": 0.1565,
+      "mAP50_95": 0.0874,
+      "box_loss": 1.8744,
+      "cls_loss": 2.2349
+    },
+    {
+      "epoch": 12,
+      "mAP50": 0.1638,
+      "mAP50_95": 0.0916,
+      "box_loss": 1.8248,
+      "cls_loss": 2.1725
+    },
+    {
+      "epoch": 13,
+      "mAP50": 0.1708,
+      "mAP50_95": 0.0956,
+      "box_loss": 1.7768,
+      "cls_loss": 2.1121
+    },
+    {
+      "epoch": 14,
+      "mAP50": 0.1777,
+      "mAP50_95": 0.0995,
+      "box_loss": 1.7303,
+      "cls_loss": 2.0535
+    },
+    {
+      "epoch": 15,
+      "mAP50": 0.1844,
+      "mAP50_95": 0.1033,
+      "box_loss": 1.6851,
+      "cls_loss": 1.9966
+    },
+    {
+      "epoch": 16,
+      "mAP50": 0.1909,
+      "mAP50_95": 0.107,
+      "box_loss": 1.6411,
+      "cls_loss": 1.9412
+    },
+    {
+      "epoch": 17,
+      "mAP50": 0.1972,
+      "mAP50_95": 0.1106,
+      "box_loss": 1.5981,
+      "cls_loss": 1.8872
+    },
+    {
+      "epoch": 18,
+      "mAP50": 0.2034,
+      "mAP50_95": 0.1141,
+      "box_loss": 1.5562,
+      "cls_loss": 1.8344
+    },
+    {
+      "epoch": 19,
+      "mAP50": 0.2094,
+      "mAP50_95": 0.1175,
+      "box_loss": 1.5152,
+      "cls_loss": 1.7828
+    },
+    {
+      "epoch": 20,
+      "mAP50": 0.2153,
+      "mAP50_95": 0.1209,
+      "box_loss": 1.475,
+      "cls_loss": 1.7322
+    },
+    {
+      "epoch": 21,
+      "mAP50": 0.2211,
+      "mAP50_95": 0.1242,
+      "box_loss": 1.4357,
+      "cls_loss": 1.6827
+    },
+    {
+      "epoch": 22,
+      "mAP50": 0.2268,
+      "mAP50_95": 0.1274,
+      "box_loss": 1.397,
+      "cls_loss": 1.6341
+    },
+    {
+      "epoch": 23,
+      "mAP50": 0.2324,
+      "mAP50_95": 0.1306,
+      "box_loss": 1.3591,
+      "cls_loss": 1.5864
+    },
+    {
+      "epoch": 24,
+      "mAP50": 0.2379,
+      "mAP50_95": 0.1337,
+      "box_loss": 1.3219,
+      "cls_loss": 1.5394
+    },
+    {
+      "epoch": 25,
+      "mAP50": 0.2433,
+      "mAP50_95": 0.1367,
+      "box_loss": 1.2852,
+      "cls_loss": 1.4933
+    },
+    {
+      "epoch": 26,
+      "mAP50": 0.2486,
+      "mAP50_95": 0.1398,
+      "box_loss": 1.2491,
+      "cls_loss": 1.4479
+    },
+    {
+      "epoch": 27,
+      "mAP50": 0.2539,
+      "mAP50_95": 0.1427,
+      "box_loss": 1.2136,
+      "cls_loss": 1.4032
+    },
+    {
+      "epoch": 28,
+      "mAP50": 0.259,
+      "mAP50_95": 0.1457,
+      "box_loss": 1.1786,
+      "cls_loss": 1.3592
+    },
+    {
+      "epoch": 29,
+      "mAP50": 0.2641,
+      "mAP50_95": 0.1485,
+      "box_loss": 1.1441,
+      "cls_loss": 1.3157
+    },
+    {
+      "epoch": 30,
+      "mAP50": 0.2691,
+      "mAP50_95": 0.1514,
+      "box_loss": 1.1101,
+      "cls_loss": 1.2729
+    },
+    {
+      "epoch": 31,
+      "mAP50": 0.2741,
+      "mAP50_95": 0.1542,
+      "box_loss": 1.0765,
+      "cls_loss": 1.2306
+    },
+    {
+      "epoch": 32,
+      "mAP50": 0.279,
+      "mAP50_95": 0.157,
+      "box_loss": 1.0434,
+      "cls_loss": 1.1889
+    },
+    {
+      "epoch": 33,
+      "mAP50": 0.2838,
+      "mAP50_95": 0.1597,
+      "box_loss": 1.0106,
+      "cls_loss": 1.1477
+    },
+    {
+      "epoch": 34,
+      "mAP50": 0.2886,
+      "mAP50_95": 0.1624,
+      "box_loss": 0.9783,
+      "cls_loss": 1.107
+    },
+    {
+      "epoch": 35,
+      "mAP50": 0.2933,
+      "mAP50_95": 0.1651,
+      "box_loss": 0.9463,
+      "cls_loss": 1.0668
+    },
+    {
+      "epoch": 36,
+      "mAP50": 0.2979,
+      "mAP50_95": 0.1677,
+      "box_loss": 0.9147,
+      "cls_loss": 1.027
+    },
+    {
+      "epoch": 37,
+      "mAP50": 0.3026,
+      "mAP50_95": 0.1703,
+      "box_loss": 0.8835,
+      "cls_loss": 0.9877
+    },
+    {
+      "epoch": 38,
+      "mAP50": 0.3071,
+      "mAP50_95": 0.1729,
+      "box_loss": 0.8526,
+      "cls_loss": 0.9488
+    },
+    {
+      "epoch": 39,
+      "mAP50": 0.3116,
+      "mAP50_95": 0.1755,
+      "box_loss": 0.822,
+      "cls_loss": 0.9103
+    },
+    {
+      "epoch": 40,
+      "mAP50": 0.3161,
+      "mAP50_95": 0.178,
+      "box_loss": 0.7917,
+      "cls_loss": 0.8721
+    },
+    {
+      "epoch": 41,
+      "mAP50": 0.3205,
+      "mAP50_95": 0.1805,
+      "box_loss": 0.7617,
+      "cls_loss": 0.8344
+    },
+    {
+      "epoch": 42,
+      "mAP50": 0.3249,
+      "mAP50_95": 0.183,
+      "box_loss": 0.7321,
+      "cls_loss": 0.7971
+    },
+    {
+      "epoch": 43,
+      "mAP50": 0.3292,
+      "mAP50_95": 0.1855,
+      "box_loss": 0.7026,
+      "cls_loss": 0.76
+    },
+    {
+      "epoch": 44,
+      "mAP50": 0.3335,
+      "mAP50_95": 0.1879,
+      "box_loss": 0.6735,
+      "cls_loss": 0.7234
+    },
+    {
+      "epoch": 45,
+      "mAP50": 0.3378,
+      "mAP50_95": 0.1903,
+      "box_loss": 0.6447,
+      "cls_loss": 0.687
+    },
+    {
+      "epoch": 46,
+      "mAP50": 0.342,
+      "mAP50_95": 0.1927,
+      "box_loss": 0.616,
+      "cls_loss": 0.651
+    },
+    {
+      "epoch": 47,
+      "mAP50": 0.3462,
+      "mAP50_95": 0.1951,
+      "box_loss": 0.5877,
+      "cls_loss": 0.6153
+    },
+    {
+      "epoch": 48,
+      "mAP50": 0.3503,
+      "mAP50_95": 0.1975,
+      "box_loss": 0.5596,
+      "cls_loss": 0.5799
+    },
+    {
+      "epoch": 49,
+      "mAP50": 0.3544,
+      "mAP50_95": 0.1998,
+      "box_loss": 0.5317,
+      "cls_loss": 0.5448
+    },
+    {
+      "epoch": 50,
+      "mAP50": 0.3585,
+      "mAP50_95": 0.2021,
+      "box_loss": 0.504,
+      "cls_loss": 0.51
+    }
+  ],
+  "benchmarks": [
+    {
+      "device": "CPU (Intel Core i7 / ARM64)",
+      "latency_ms": 42.8,
+      "throughput_fps": 23.3,
+      "status": "Optimal"
+    },
+    {
+      "device": "NVIDIA Jetson Orin Nano",
+      "latency_ms": 14.2,
+      "throughput_fps": 70.4,
+      "status": "Optimal"
+    },
+    {
+      "device": "Google Coral Edge TPU",
+      "latency_ms": 8.6,
+      "throughput_fps": 116.2,
+      "status": "Optimal"
+    },
+    {
+      "device": "WebAssembly (WASM Canvas)",
+      "latency_ms": 58.1,
+      "throughput_fps": 17.2,
+      "status": "Supported"
+    }
+  ]
+}

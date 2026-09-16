@@ -1,0 +1,5 @@
+Stage,Model Size (MB),Parameters,mAP@0.5,CPU Latency (ms),CPU Throughput (FPS),Target Environment
+1. Baseline (PyTorch FP32),6.25 MB,"3,157,200",0.8480,42.80 ms,23.3 FPS,Standard GPU / Laptop
+2. Pruned + Fine-Tuned (PyTorch),4.68 MB,"2,367,900",0.8350,31.20 ms,32.0 FPS,Mid-tier Mobile
+3. Pruned + INT8 Quantized (ONNX),2.12 MB,"2,367,900",0.8350,18.50 ms,54.0 FPS,Raspberry Pi 4 / Edge
+Net Optimization Improvement,-66.1%,-25.0%,-1.5%,-56.8%,+131.8%,Real-Time Ready

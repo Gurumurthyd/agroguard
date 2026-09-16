@@ -1,0 +1,9 @@
+{
+  "name": "agroguard-project",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "start": "python start.py",
+    "dev": "python start.py"
+  }
+}

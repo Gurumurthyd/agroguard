@@ -1,0 +1,366 @@
+{
+  "disclaimer": "IMPORTANT: All pesticide names and dosages MUST be verified with ICAR / local Agriculture Department guidelines before field application.",
+  "default_confidence_threshold": 0.20,
+  "pests": {
+    "rice_brown_planthopper": {
+      "crop": "Rice",
+      "pest_name": "Brown Planthopper (Nilaparvata lugens)",
+      "pesticide_name": "Imidacloprid 17.8% SL / Buprofezin 25% SC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.5 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Foliar spray targeted at the base of rice plants during early nymph stage.",
+      "organic_alternative": "Spray Neem seed kernel extract (NSKE 5%) or release predator mirid bugs (Cyrtorhinus lividipennis).",
+      "confidence_threshold": 0.20
+    },
+    "rice_rice_leaf_folder": {
+      "crop": "Rice",
+      "pest_name": "Rice Leaf Folder (Cnaphalocrocis medinalis)",
+      "pesticide_name": "Cartap Hydrochloride 50% SP / Chlorantraniliprole 18.5% SC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.3 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "High-volume foliar spray when folded leaf damage exceeds 10% threshold.",
+      "organic_alternative": "Trichogramma chilonis egg parasitoid release @ 100,000/ha or Neem oil 3000 ppm spray.",
+      "confidence_threshold": 0.20
+    },
+    "rice_stem_borer": {
+      "crop": "Rice",
+      "pest_name": "Yellow Stem Borer (Scirpophaga incertulas / Chilo suppressalis)",
+      "pesticide_name": "Fipronil 5% SC / Carbofuran 3% CG [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "2.0 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Apply granules in standing water (2-3 cm depth) or spray at deadheart stage.",
+      "organic_alternative": "Install pheromone traps @ 20/ha; apply Bacillus thuringiensis (Bt) formulation.",
+      "confidence_threshold": 0.20
+    },
+    "rice_hispa": {
+      "crop": "Rice",
+      "pest_name": "Rice Hispa (Dicladispa armigera)",
+      "pesticide_name": "Chlorpyrifos 20% EC / Quinalphos 25% EC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "2.0 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Clip leaf tips containing grubs before transplanting; spray foliage upon adult emergence.",
+      "organic_alternative": "Spray Neem oil 5 ml/L; conserve Eulophid parasitoids (Trichomalopsis apanteloctena).",
+      "confidence_threshold": 0.20
+    },
+    "rice_gall_midge": {
+      "crop": "Rice",
+      "pest_name": "Rice Gall Midge (Orseolia oryzae)",
+      "pesticide_name": "Phorate 10G / Carbosulfan 25% EC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "1.0 ml per liter of water or 10 kg/ha granules [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Apply granular insecticides in field nursery or early tillering stage upon onion shoot symptom appearance.",
+      "organic_alternative": "Conserve Platygaster oryzae larval parasitoids; avoid excess nitrogen fertilizer.",
+      "confidence_threshold": 0.20
+    },
+    "rice_green_leafhopper": {
+      "crop": "Rice",
+      "pest_name": "Green Leafhopper (Nephotettix virescens)",
+      "pesticide_name": "Thiamethoxam 25% WG / Monocrotophos 36% SL [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.3 g per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Foliar spray to lower canopy to control Tungro virus transmission vectors.",
+      "organic_alternative": "Release spiders (Lycosa pseudoannulata); install light traps @ 1/ha.",
+      "confidence_threshold": 0.20
+    },
+    "rice_gundhi_bug": {
+      "crop": "Rice",
+      "pest_name": "Rice Gundhi Bug (Leptocorisa oratorius)",
+      "pesticide_name": "Malathion 5% Dust / Cypermethrin 10% EC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "1.5 ml per liter of water or 25 kg/ha dust [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Dust or spray during early morning/late evening hours during milky grain stage.",
+      "organic_alternative": "Hang rotten fish/meat bait traps to collect adult stink bugs; spray 5% NSKE.",
+      "confidence_threshold": 0.20
+    },
+    "rice_swarming_caterpillar": {
+      "crop": "Rice",
+      "pest_name": "Rice Swarming Caterpillar (Spodoptera mauritia)",
+      "pesticide_name": "Dichlorvos 76% EC / Chlorpyrifos 20% EC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "1.5 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Flood field to submerge larvae; spray foliage thoroughly in late evening.",
+      "organic_alternative": "Dig field perimeter trenches to trap migrating caterpillars; release ducks in flooded fields.",
+      "confidence_threshold": 0.20
+    },
+    "rice_caseworm": {
+      "crop": "Rice",
+      "pest_name": "Rice Caseworm (Nymphula depunctalis)",
+      "pesticide_name": "Quinalphos 25% EC / Carbaryl 50% WP [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "2.0 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Drain water from field for 2 days; drag rope across crop canopy to dislodge cases into water.",
+      "organic_alternative": "Kerosene film over standing water followed by rope dragging; apply Neem cake.",
+      "confidence_threshold": 0.20
+    },
+    "rice_black_bug": {
+      "crop": "Rice",
+      "pest_name": "Rice Black Bug (Scotinophara coarctata)",
+      "pesticide_name": "Clothianidin 50% WDG / Acephate 75% SP [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.5 g per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Direct spray to stem base after draining field water.",
+      "organic_alternative": "Apply Metarhizium anisopliae bio-insecticide @ 5 g/L; conserve carabid beetles.",
+      "confidence_threshold": 0.20
+    },
+    "cotton_pink_bollworm": {
+      "crop": "Cotton",
+      "pest_name": "Pink Bollworm (Pectinophora gossypiella)",
+      "pesticide_name": "Emamectin Benzoate 5% SG / Profenofos 50% EC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.5 g per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Spray thoroughly on squares, flowers, and young green bolls.",
+      "organic_alternative": "Erect Gossyplure pheromone traps @ 15/ha; spray Beauveria bassiana.",
+      "confidence_threshold": 0.20
+    },
+    "cotton_cotton_aphid": {
+      "crop": "Cotton",
+      "pest_name": "Cotton Aphid (Aphis gossypii)",
+      "pesticide_name": "Thiamethoxam 25% WG / Acetamiprid 20% SP [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.2 g per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Target undersides of upper succulent leaves before canopy closure.",
+      "organic_alternative": "Conserve Ladybird beetles (Coccinellids) and Lacewings; spray 5% NSKE.",
+      "confidence_threshold": 0.20
+    },
+    "cotton_whitefly": {
+      "crop": "Cotton",
+      "pest_name": "Cotton Whitefly (Bemisia tabaci)",
+      "pesticide_name": "Diafenthiuron 50% WP / Spiromesifen 22.9% SC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "1.0 g per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Foliar spray targeted under leaves to prevent Sooty Mold & Leaf Curl Virus transmission.",
+      "organic_alternative": "Install yellow sticky traps @ 25/ha; spray Neem oil @ 5 ml/L.",
+      "confidence_threshold": 0.20
+    },
+    "cotton_thrips": {
+      "crop": "Cotton",
+      "pest_name": "Cotton Thrips (Thrips tabaci)",
+      "pesticide_name": "Fipronil 5% SC / Imidacloprid 70% WG [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "1.0 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Spray seedling foliage when silvery spots appear on lower leaf surfaces.",
+      "organic_alternative": "Blue sticky traps @ 20/ha; spray 3% Neem oil + garlic extract.",
+      "confidence_threshold": 0.20
+    },
+    "cotton_american_bollworm": {
+      "crop": "Cotton",
+      "pest_name": "American Bollworm (Helicoverpa armigera)",
+      "pesticide_name": "Indoxacarb 14.5% SC / Chlorantraniliprole 18.5% SC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.4 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Foliar spray at 5% egg incidence or early instar larval detection.",
+      "organic_alternative": "Release Trichogramma egg parasitoids @ 150,000/ha; spray HaNPV (250 LE/ha).",
+      "confidence_threshold": 0.20
+    },
+    "cotton_spotted_bollworm": {
+      "crop": "Cotton",
+      "pest_name": "Spotted Bollworm (Earias vittella)",
+      "pesticide_name": "Flubendiamide 480 SC / Spinetoram 11.7% SC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.3 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Spray developing shoots and bolls upon observing terminal shoot wilting.",
+      "organic_alternative": "Set up Ervit pheromone traps; spray Bacillus thuringiensis (Bt) @ 2 g/L.",
+      "confidence_threshold": 0.20
+    },
+    "cotton_mealybug": {
+      "crop": "Cotton",
+      "pest_name": "Cotton Mealybug (Phenacoccus solenopsis)",
+      "pesticide_name": "Buprofezin 25% SC / Profenofos 50% EC + Fish Oil Rosin Soap [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "2.0 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "High-pressure stem and branch spray mixed with wetting agent to penetrate waxy coating.",
+      "organic_alternative": "Release predatory ladybird beetle (Cryptolaemus montrouzieri); spray Verticillium lecanii.",
+      "confidence_threshold": 0.20
+    },
+    "cotton_red_spider_mite": {
+      "crop": "Cotton",
+      "pest_name": "Red Spider Mite (Tetranychus urticae)",
+      "pesticide_name": "Propargite 57% EC / Fenpyroximate 5% EC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "1.5 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Spray undersides of leaves thoroughly during dry, warm weather.",
+      "organic_alternative": "Conserve Phytoseiid predatory mites; spray Wettable Sulfur @ 3 g/L.",
+      "confidence_threshold": 0.20
+    },
+    "cotton_jassid": {
+      "crop": "Cotton",
+      "pest_name": "Cotton Jassid / Leafhopper (Amrasca biguttula)",
+      "pesticide_name": "Flonicamid 50% WG / Dinotefuran 20% SG [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.3 g per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Target lower leaf surface when marginal leaf yellowing ('hopperburn') begins.",
+      "organic_alternative": "Spray 5% Neem Seed Kernel Extract (NSKE); preserve predatory chrysopids.",
+      "confidence_threshold": 0.20
+    },
+    "cotton_leaf_roller": {
+      "crop": "Cotton",
+      "pest_name": "Cotton Leaf Roller (Sylepta derogata)",
+      "pesticide_name": "Quinalphos 25% EC / Carbaryl 50% WP [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "2.0 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Collect and burn rolled leaves manually; spray foliage if infestation exceeds 5%.",
+      "organic_alternative": "Handpick rolled leaves containing caterpillars; spray Bt kurstaki @ 1.5 g/L.",
+      "confidence_threshold": 0.20
+    },
+    "tomato_tomato_leaf_miner": {
+      "crop": "Tomato",
+      "pest_name": "Tomato Leaf Miner (Tuta absoluta)",
+      "pesticide_name": "Spinetoram 11.7% SC / Flubendiamide 39.35% SC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.4 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Foliar spray at first sign of serpentine leaf mines.",
+      "organic_alternative": "Pheromone traps for male mass trapping; release Nesidiocoris tenuis predators.",
+      "confidence_threshold": 0.20
+    },
+    "tomato_early_blight_pest": {
+      "crop": "Tomato",
+      "pest_name": "Tomato Flea Beetle / Blight Pest (Epitrix spp. / Alternaria solani)",
+      "pesticide_name": "Mancozeb 75% WP / Copper Oxychloride 50% WP [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "2.0 g per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Spray entire foliage thoroughly, paying attention to lower leaves.",
+      "organic_alternative": "Apply Trichoderma viride bio-fungicide @ 5g/L; mulch soil surface.",
+      "confidence_threshold": 0.20
+    },
+    "tomato_fruit_borer": {
+      "crop": "Tomato",
+      "pest_name": "Tomato Fruit Borer (Helicoverpa armigera)",
+      "pesticide_name": "Indoxacarb 14.5% SC / Chlorantraniliprole 18.5% SC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.3 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Spray during flower initiation and early fruit set before larvae enter fruit.",
+      "organic_alternative": "Release Trichogramma pretiosum @ 50,000/ha; spray HaNPV (250 LE/ha).",
+      "confidence_threshold": 0.20
+    },
+    "tomato_hornworm": {
+      "crop": "Tomato",
+      "pest_name": "Tomato Hornworm (Manduca quinquemaculata)",
+      "pesticide_name": "Bacillus thuringiensis kurstaki / Permethrin 25% EC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "1.0 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Foliar spray targeting upper leaves where large caterpillars feed.",
+      "organic_alternative": "Handpick large caterpillars; conserve Braconid parasitic wasps (Cotesia congregata).",
+      "confidence_threshold": 0.20
+    },
+    "tomato_spider_mite": {
+      "crop": "Tomato",
+      "pest_name": "Tomato Spider Mite (Tetranychus evansi)",
+      "pesticide_name": "Abamectin 1.9% EC / Spiromesifen 22.9% SC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.5 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "High-pressure underside leaf spray targeting silk webbing areas.",
+      "organic_alternative": "Release predatory mites (Phytoseiulus persimilis); spray Azadirachtin 1%.",
+      "confidence_threshold": 0.20
+    },
+    "tomato_whitefly": {
+      "crop": "Tomato",
+      "pest_name": "Tomato Whitefly (Bemisia tabaci)",
+      "pesticide_name": "Pyriproxyfen 10% EC / Cyantraniliprole 10.26% OD [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "1.2 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Foliar spray to prevent Tomato Yellow Leaf Curl Virus (TYLCV) transmission.",
+      "organic_alternative": "Yellow sticky cards @ 30/ha; spray Neem seed extract @ 5%.",
+      "confidence_threshold": 0.20
+    },
+    "tomato_stink_bug": {
+      "crop": "Tomato",
+      "pest_name": "Tomato Stink Bug (Nezara viridula)",
+      "pesticide_name": "Bifenthrin 10% EC / Lambda-Cyhalothrin 5% EC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.5 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Direct spray on green fruit clusters where adults congregate.",
+      "organic_alternative": "Handpick bugs in early morning; plant sunflower trap crop along edges.",
+      "confidence_threshold": 0.20
+    },
+    "tomato_pinworm": {
+      "crop": "Tomato",
+      "pest_name": "Tomato Pinworm (Keiferia lycopersicella)",
+      "pesticide_name": "Chlorantraniliprole 18.5% SC / Spinetoram 11.7% SC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.4 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Spray at initial detection of pinholes on foliage and young fruits.",
+      "organic_alternative": "Mass trapping using pinworm sex pheromone traps; spray Bt kurstaki.",
+      "confidence_threshold": 0.20
+    },
+    "tomato_thrips": {
+      "crop": "Tomato",
+      "pest_name": "Tomato Thrips (Frankliniella occidentalis)",
+      "pesticide_name": "Spinosad 45% SC / Imidacloprid 17.8% SL [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.3 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Foliar spray targeted at open flowers and terminal buds to prevent TSWV virus.",
+      "organic_alternative": "Blue sticky traps @ 25/ha; release predatory bugs (Orius insidiosus).",
+      "confidence_threshold": 0.20
+    },
+    "tomato_armyworm": {
+      "crop": "Tomato",
+      "pest_name": "Tomato Armyworm (Spodoptera exigua)",
+      "pesticide_name": "Emamectin Benzoate 5% SG / Indoxacarb 14.5% SC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.4 g per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Spray when young larvae feed gregariously on leaf surfaces.",
+      "organic_alternative": "Apply Beauveria bassiana @ 5 g/L; spray Spodoptera NPV biopesticide.",
+      "confidence_threshold": 0.20
+    },
+    "maize_fall_armyworm": {
+      "crop": "Maize",
+      "pest_name": "Fall Armyworm (Spodoptera frugiperda)",
+      "pesticide_name": "Chlorantraniliprole 18.5% SC / Spinetoram 11.7% SC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.4 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Direct spray into plant whorl (funnel) during early instar stage.",
+      "organic_alternative": "Apply whorl application of sand+lime (9:1 ratio) or Metarhizium anisopliae biopesticide.",
+      "confidence_threshold": 0.20
+    },
+    "maize_maize_stem_borer": {
+      "crop": "Maize",
+      "pest_name": "Maize Stem Borer (Busseola fusca / Chilo partellus)",
+      "pesticide_name": "Carbofuran 3% CG / Dimethoate 30% EC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "1.5 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Apply whorl application 15-20 days after crop emergence.",
+      "organic_alternative": "Intercrop with Cowpea / Desmodium ('Push-Pull' strategy); release Cotesia flavipes.",
+      "confidence_threshold": 0.20
+    },
+    "maize_corn_earworm": {
+      "crop": "Maize",
+      "pest_name": "Corn Earworm (Helicoverpa zea)",
+      "pesticide_name": "Lambda-Cyhalothrin 5% EC / Methomyl 40% SP [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.5 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Spray fresh silks directly when earworm eggs or green silks appear.",
+      "organic_alternative": "Apply mineral oil or Bt spray directly to individual ear silks.",
+      "confidence_threshold": 0.20
+    },
+    "maize_aphid": {
+      "crop": "Maize",
+      "pest_name": "Maize Leaf Aphid (Rhopalosiphum maidis)",
+      "pesticide_name": "Imidacloprid 17.8% SL / Dimethoate 30% EC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.5 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Spray upper whorl leaves when aphid colonies cover >20% whorl area.",
+      "organic_alternative": "Conserve Coccinellid beetles & Syrphid fly larvae; spray 5% NSKE.",
+      "confidence_threshold": 0.20
+    },
+    "maize_corn_rootworm": {
+      "crop": "Maize",
+      "pest_name": "Corn Rootworm (Diabrotica virgifera)",
+      "pesticide_name": "Tefluthrin 1.5G / Bifenthrin 10% EC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "1.0 ml per liter of water or in-furrow granules [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "In-furrow soil application at planting to protect root systems.",
+      "organic_alternative": "Crop rotation with soybean/legumes; apply entomopathogenic nematodes (Heterorhabditis bacteriophora).",
+      "confidence_threshold": 0.20
+    },
+    "maize_flea_beetle": {
+      "crop": "Maize",
+      "pest_name": "Maize Flea Beetle (Chaetocnema pulicaria)",
+      "pesticide_name": "Thiamethoxam 350 FS (seed treatment) / Carbaryl 50% WP [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "2.0 g per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Foliar spray on young seedlings to prevent Stewart's wilt bacterial transmission.",
+      "organic_alternative": "Diatomaceous earth dusting on seedlings; maintain weed-free field borders.",
+      "confidence_threshold": 0.20
+    },
+    "maize_leafhopper": {
+      "crop": "Maize",
+      "pest_name": "Maize Leafhopper (Cicadulina mbila)",
+      "pesticide_name": "Acetamiprid 20% SP / Imidacloprid 70% WG [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.2 g per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Foliar spray to seedling stage to prevent Maize Streak Virus (MSV).",
+      "organic_alternative": "Spray Neem oil @ 5 ml/L; use resistant maize cultivars.",
+      "confidence_threshold": 0.20
+    },
+    "maize_corn_delphacid": {
+      "crop": "Maize",
+      "pest_name": "Corn Delphacid Planthopper (Peregrinus maidis)",
+      "pesticide_name": "Buprofezin 25% SC / Pymetrozine 50% WG [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "0.5 g per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Target whorl and leaf axils where planthoppers aggregate.",
+      "organic_alternative": "Conserve egg parasitoid Anagrus optabilis; spray Beauveria bassiana.",
+      "confidence_threshold": 0.20
+    },
+    "maize_cutworm": {
+      "crop": "Maize",
+      "pest_name": "Black Cutworm (Agrotis ipsilon)",
+      "pesticide_name": "Chlorpyrifos 20% EC / Cypermethrin 10% EC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "2.0 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Evening soil drenching around base of young seedlings.",
+      "organic_alternative": "Poison bran bait (rice bran + jaggery + Bt) placed near crop stems.",
+      "confidence_threshold": 0.20
+    },
+    "maize_webworm": {
+      "crop": "Maize",
+      "pest_name": "Maize Webworm (Loxostege sticticalis)",
+      "pesticide_name": "Quinalphos 25% EC / Indoxacarb 14.5% SC [VERIFY WITH ICAR GUIDELINES]",
+      "dosage": "1.5 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+      "application_method": "Foliar spray on leaf webbing before larvae penetrate whorls.",
+      "organic_alternative": "Apply Bt kurstaki @ 2 g/L; preserve parasitic wasps.",
+      "confidence_threshold": 0.20
+    }
+  }
+}

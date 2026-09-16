@@ -1,0 +1,125 @@
+{
+  "farmers": {
+    "2828282809": {
+      "id": "ICAR-IND-70294",
+      "name": "huii",
+      "phone": "2828282809",
+      "location": "shimoga,karnataka",
+      "farmSize": "5",
+      "crops": [
+        "Rice",
+        "Cotton",
+        "Tomato",
+        "Maize"
+      ],
+      "updated_at": "2026-08-07 22:25:55"
+    },
+    "+91 99999 77777": {
+      "name": "Gurumurthy Atlas Test",
+      "phone": "+91 99999 77777",
+      "location": "Telangana",
+      "farmSize": "10",
+      "crops": [
+        "Rice",
+        "Cotton"
+      ],
+      "id": "ICAR-IND-88076",
+      "updated_at": "2026-08-07 22:34:48"
+    }
+  },
+  "scans": [
+    {
+      "farmer_id": "ICAR-IND-70294",
+      "crop": "Crop Leaf",
+      "pest_label": "tomato_fruit_borer",
+      "confidence": 0.9,
+      "bbox": [
+        1.2,
+        0.3,
+        499.5,
+        278.5
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "tomato_fruit_borer",
+        "crop": "Tomato",
+        "pest_name": "Tomato Fruit Borer (Helicoverpa armigera)",
+        "confidence": 0.9,
+        "required_threshold": 0.2,
+        "pesticide_name": "Indoxacarb 14.5% SC / Chlorantraniliprole 18.5% SC [VERIFY WITH ICAR GUIDELINES]",
+        "dosage": "0.3 ml per liter of water [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Spray during flower initiation and early fruit set before larvae enter fruit.",
+        "organic_alternative": "Release Trichogramma pretiosum @ 50,000/ha; spray HaNPV (250 LE/ha).",
+        "disclaimer": "IMPORTANT: All pesticide names and dosages MUST be verified with ICAR / local Agriculture Department guidelines before field application."
+      },
+      "scan_id": "SCAN-8916",
+      "timestamp": "2026-08-07 22:26:38"
+    },
+    {
+      "farmer_id": "ICAR-IND-70294",
+      "crop": "Crop Leaf",
+      "pest_label": "cotton_pink_bollworm",
+      "confidence": 0.9,
+      "bbox": [
+        1.2,
+        0.0,
+        500.0,
+        330.6
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "cotton_pink_bollworm",
+        "crop": "Cotton",
+        "pest_name": "Pink Bollworm (Pectinophora gossypiella)",
+        "confidence": 0.9,
+        "required_threshold": 0.2,
+        "pesticide_name": "Emamectin Benzoate 5% SG / Profenofos 50% EC [VERIFY WITH ICAR GUIDELINES]",
+        "dosage": "0.5 g per liter of water [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Spray thoroughly on squares, flowers, and young green bolls.",
+        "organic_alternative": "Erect Gossyplure pheromone traps @ 15/ha; spray Beauveria bassiana.",
+        "disclaimer": "IMPORTANT: All pesticide names and dosages MUST be verified with ICAR / local Agriculture Department guidelines before field application."
+      },
+      "scan_id": "SCAN-9155",
+      "timestamp": "2026-08-07 22:27:09"
+    },
+    {
+      "farmer_id": "ICAR-IND-88076",
+      "pest_label": "cotton_cotton_aphid",
+      "confidence": 0.94,
+      "recommendation": {
+        "pesticide": "Imidacloprid 17.8% SL"
+      },
+      "scan_id": "SCAN-8111",
+      "timestamp": "2026-08-07 22:34:48"
+    },
+    {
+      "farmer_id": "ICAR-IND-21756",
+      "crop": "Crop Leaf",
+      "pest_label": "cotton_pink_bollworm",
+      "confidence": 0.2017,
+      "bbox": [
+        1.3,
+        0.1,
+        500.0,
+        329.6
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "cotton_pink_bollworm",
+        "crop": "Cotton",
+        "pest_name": "Pink Bollworm (Pectinophora gossypiella)",
+        "confidence": 0.20168574154376984,
+        "required_threshold": 0.2,
+        "pesticide_name": "Emamectin Benzoate 5% SG / Profenofos 50% EC [VERIFY WITH ICAR GUIDELINES]",
+        "dosage": "0.5 g per liter of water [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Spray thoroughly on squares, flowers, and young green bolls.",
+        "organic_alternative": "Erect Gossyplure pheromone traps @ 15/ha; spray Beauveria bassiana.",
+        "disclaimer": "IMPORTANT: All pesticide names and dosages MUST be verified with ICAR / local Agriculture Department guidelines before field application."
+      },
+      "scan_id": "SCAN-4669",
+      "timestamp": "2026-08-22 19:19:44"
+    }
+  ],
+  "otps": {},
+  "rate_limits": {}
+}

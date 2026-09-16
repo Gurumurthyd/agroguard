@@ -1,0 +1,3 @@
+@echo off
+echo Starting AgroGuard...
+python "%~dp0start.py"

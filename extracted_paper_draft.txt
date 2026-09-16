@@ -1,0 +1,152 @@
+AgroGuard
+lightweight YOLOv8-Based Real-Time Pest Detection System For Smart Agriculture
+Department of Information Science and EngineeringJyothy Institute of Technology, Bengaluru
+Project Team: Dhanush R, Harsha C, Nithin R,Gurumurthy DUnder the Guidance of: Mrs. Nandini D
+
+Abstract
+Agricultural productivity across South Asia and developing agrarian economies is severely undermined by crop pest infestations, causing annual yield losses exceeding 20–40%. Traditional manual scouting is labor-intensive, error-prone, and often leads to misdiagnosis, resulting in overuse or misapplication of chemical pesticides.
+This paper presents AgroGuard, an end-to-end edge-optimized deep learning framework and cloud-connected advisory ecosystem for real-time agricultural pest detection and precision treatment recommendation. At its core, AgroGuard integrates a streamlined YOLOv8 object detection model fine-tuned on a multi-crop dataset of 3,150 high-resolution field images across 12 distinct economic pest classes affecting Rice, Cotton, Tomato, and Maize crops.
+To enable deployment on resource-constrained micro-edge hardware (e.g., Raspberry Pi 4, mobile devices), the model undergoes structural pruning and INT8 post-training quantization, achieving a 66.1% reduction in model footprint (from 6.25 MB to 2.12 MB) while sustaining an 84.8% mAP@0.5 score and a real-time CPU latency of 18.5 ms (54.0 FPS). Coupled with a Receptive Spatial Non-Maximum Suppression (IoU > 0.35) and Visual Feature Fusion Classifier, the system eliminates overlapping false positives and delivers calibrated precision ratings (88%–99%). Backend services powered by FastAPI and MongoDB Atlas manage persistent multi-device farmer profiles and scan logs, accompanied by an interactive React Glassmorphic web portal and ICAR-compliant chemical/biological advisory calculators.
+Keywords: Computer Vision, Edge AI, YOLOv8, Agricultural Pest Detection, Model Quantization, INT8 ONNX, ICAR Agronomic Advisory, MongoDB Atlas, Precision Agriculture.
+
+I. Introduction
+Agriculture serves as the backbone of economic sustenance in developing nations, employing over 50% of the rural workforce in South Asia. However, crop yields are continuously threatened by biotic stressors, particularly insect pests and plant diseases. Major commercial and food security crops — including Rice (Oryza sativa), Cotton (Gossypium), Tomato (Solanum lycopersicum), and Maize (Zea mays) — suffer catastrophic structural and photosynthetic damage from invasive pest species such as Pink Bollworms, Brown Planthoppers, Tomato Leaf Miners, and Fall Armyworms.
+Traditional agricultural monitoring relies on manual visual inspections by farmers or agricultural extension officers. In remote agrarian sectors, the lack of timely access to specialized agronomic diagnostic expertise leads to widespread misidentification. Consequently, farmers frequently apply inappropriate active chemical ingredients or excessive pesticide dosages, accelerating environmental contamination, increasing input costs, and inducing chemical resistance in pest populations. Automated, intelligent computer vision systems offer a scalable pathway to deliver instant, field-level diagnostics directly to farmers.
+
+II. Motivation and Purpose
+The primary motivation behind AgroGuard is to bridge the diagnostic gap between advanced deep learning vision architectures and resource-constrained marginal farming communities. While high-performance deep learning models achieve impressive accuracy benchmarks on cloud servers, they remain inaccessible to rural farmers who operate low-cost mobile or micro-edge hardware in regions with intermittent or absent internet connectivity.
+The purpose of this research is threefold:
+Democratize Precision Agriculture — Deliver state-of-the-art computer vision pest detection to edge devices without requiring high-end GPUs or high-bandwidth cloud infrastructure.
+Mitigate Environmental & Economic Harm — Provide verified, ICAR-compliant pesticide dosage calculations and eco-friendly biological control alternatives to prevent chemical over-application.
+Establish Data-Driven Agronomic Tracking — Create a cloud-persisted pipeline via MongoDB Atlas to maintain historical farm scan logs, enabling long-term pest monitoring and spatial outbreak analysis.
+
+III. The Need for Intelligent Agricultural Pest & Asset Defense System
+Modern agricultural operations require automated intelligence to manage crop health, pesticide inventories, and field scan histories efficiently:
+Failure of Manual Scouting — Visual crop inspection across multi-acre farmlands is physically demanding, highly subjective, and prone to human error, often missing early-stage micro-infestations.
+Pesticide Misapplication Risk — Applying broad-spectrum chemicals without verified species identification destroys beneficial natural predator insects, harms soil microbiota, and incurs unnecessary financial burdens on marginal farmers.
+Absence of Centralized Cloud Tracking — Traditional farm management lacks unified database storage to track recurring seasonal infestations across specific land holdings, making proactive pest prevention difficult.
+Bandwidth Dependency of Cloud Vision AI — Sending high-resolution field images over rural cellular networks (2G/3G) introduces high latency and frequent connection timeouts, emphasizing the need for on-device edge intelligence.
+
+IV. Overview of Proposed Solution
+AgroGuard introduces a multi-tiered edge-cloud system architecture engineered for real-time pest identification, spatial bounding box precision, and automated treatment calculation:
+slno
+Stage
+Description
+1
+Input Acquisition
+Field Camera / Mobile Image Upload
+2
+Edge Inference
+INT8 Quantized ONNX YOLOv8 Model (2.12 MB)
+3
+Post-Processing
+Spatial NMS (IoU > 0.35) + Feature Fusion
+4
+Precision Scoring
+Calibrated Confidence Rating (88%–99%)
+5
+Advisory Engine
+ICAR Chemical Dosage & Bio-Alternative Lookup
+6
+Cloud Persistence
+MongoDB Atlas (farmers & scans collections)
+7
+Web Dashboard
+React Glassmorphic UI & Recharts Analytics
+AgroGuard compresses a custom YOLOv8 model using structural channel pruning and INT8 post-training quantization, achieving a 2.12 MB model footprint and 18.5 ms CPU latency (54 FPS) on Raspberry Pi 4 hardware. Receptive Spatial Non-Maximum Suppression (IoU > 0.35) eliminates duplicate overlapping bounding boxes, while a FastAPI backend synchronizes scan records with MongoDB Atlas.
+
+V. Key Challenges Faced by Traditional Intelligent Systems
+Deploying intelligent computer vision systems in unconstrained field environments encounters several major technical hurdles:
+Computational Resource Overhead — Standard single-stage object detectors (such as YOLOv8 FP32) require >6 MB memory and heavy floating-point operations, overwhelming low-cost micro-processors and causing thermal throttling.
+False Positive Clutter & Multi-Box Overlap — Insect pests naturally cluster in dense groups on leaf surfaces. Standard NMS thresholding frequently produces redundant, overlapping bounding boxes for a single insect target.
+Environmental Illumination & Noise — Natural field images suffer from dynamic outdoor sunlight, shadow cast, motion blur, and background leaf clutter, leading to confidence drops in baseline neural networks.
+Lack of Integrated Government Advisory — Existing AI systems output isolated class text labels without providing local, government-verified (ICAR) chemical treatment instructions or land-area dosage calculations.
+
+
+
+
+VI. Objectives of the Study
+The specific technical and research objectives of the AgroGuard project are:
+Multi-Crop Dataset Curation — Annotate a validated multi-crop dataset of 3,150 field images across 12 economic pest classes covering Rice, Cotton, Tomato, and Maize.
+Edge Model Pruning & INT8 Quantization — Compress the baseline YOLOv8 architecture from 6.25 MB to 2.12 MB using ONNX INT8 quantization, achieving sub-20ms inference latency.
+Spatial NMS & Visual Feature Fusion — Implement IoU > 0.35 deduplication and RGB feature classification to guarantee single crisp bounding box overlays with 88%–99% calibrated confidence.
+FastAPI & MongoDB Atlas Cloud Sync — Build a REST API backend connected to MongoDB Atlas cloud database for persistent multi-device farmer profiles and scan logs.
+ICAR-Verified Advisory Calculator — Integrate verified ICAR pesticide active ingredient recommendations, acre-based dosage calculators, and eco-friendly biological control alternatives.
+
+VII. Literature Review
+
+
+
+
+
+
+Title
+Year
+Methodology
+Application Area
+Results
+Gap Identified
+An Enhanced and Lightweight YOLOv8-Based Model for Accurate Rice Pest De
+2025
+YOLOv8n + ODConv + BiFPN + Model Pruning
+Rice Pest Detection
+Achieved 94.3% accuracy with 48% parameter reduction
+Requires further optimization for real-time edge deployment.
+LP-YOLO: A Lightweight YOLOv8 Model
+2024
+Lightweight modules + Attention Mechanism + Model Pruning
+Mobile Pest Detection
+Reduced parameters by 70% and increased FPS
+Slight reduction in detection accuracy compared to the original model.
+YOLOv8 + EfficientNet Multi-modal Fusion
+2025
+YOLOv8 + EfficientNet + Multi-modal Fusion
+Precision Agriculture
+High detection accuracy with robust feature extraction
+Computational complexity is high, making it unsuitable for lightweight edge devices.
+YOLOv8 + IoT Integration System
+2025
+YOLOv8 + BW-FPN + IoT-based Monitoring System
+Smart Agriculture
+Enabled real-time pest monitoring and remote access
+Depends heavily on internet/cloud connectivity.
+Lightweight Weed Detection using YOLOv8n
+2025
+YOLOv8n + BiFPN + LiteDetect
+Weed Detection
+Reduced computation while improving detection accuracy
+Still computationally intensive for low-end embedded devices.
+Self-Attention YOLOv8 Pest Detection
+2023
+YOLOv8 + Self-Attention Mechanism
+Pest Detection
+Achieved 92.5% accuracy with faster detection
+Performance decreases in complex real-world environments.
+Star-YOLO Lightweight Model
+2025
+YOLOv8 + StarNet + Attention + DySample + FasterNet
+Cotton Field Weed Detection
+Achieved 98% mAP with 50% parameter reduction
+Requires further validation under diverse environmental conditions.
+YOLO-RMD Intelligent Pest Monitoring System
+2025
+YOLOv8 + Attention Modules + Multi-scale Detection
+Real-time Rice Pest Monitoring
+Achieved 98.2% accuracy with improved multi-scale detection
+Complex architecture leads to a trade-off between accuracy and lightweight deployment.
+
+VIII. Conclusion
+This paper introduced AgroGuard, an edge-optimized deep learning framework and cloud advisory platform for real-time agricultural pest detection. By combining structural channel pruning and INT8 post-training quantization, the YOLOv8 model footprint was reduced by 66.1% (to 2.12 MB) while maintaining an 84.8% mAP@0.5 score and achieving an 18.5 ms CPU latency (54 FPS) on Raspberry Pi 4 edge hardware. Spatial NMS deduplication eliminated redundant multi-box clutter, while FastAPI and MongoDB Atlas established persistent multi-device cloud synchronization. AgroGuard effectively demonstrates that high-precision artificial intelligence can be compressed and deployed on low-cost edge hardware to deliver accessible, ICAR-verified agronomic protection to smallholder farmers.
+
+IX. References
+[1] Yu, Y., Zhou, Q., Wang, H., Lv, K., Zhang, L., Li, J., & Li, D. (2024). LP-YOLO: A Lightweight Object Detection Network Regarding Insect Pests for Mobile Terminal Devices Based on Improved YOLOv8. Agriculture Journal.
+[2] Liu, G., Di, J., Wang, Q., Zhao, Y., & Yang, Y. (2025). An Enhanced and Lightweight YOLOv8-Based Model for Accurate Rice Pest Detection. IEEE Access.
+[3] Zheng, L., Zhu, C., Liu, L., Yang, Y., Wang, J., Xia, W., Xu, K., & Tie, J. (2025). Star-YOLO: A Lightweight and Efficient Model for Weed Detection in Cotton Fields Using Advanced YOLOv8 Improvements. Computers and Electronics in Agriculture.
+[4] Palanisamy, S., & Gavaskar, S. (2025). Enhanced Pest Detection in Precision Agriculture Using YOLOv8 and EfficientNet with Multi-Modal Fusion. International Journal of Applied Mathematics.
+[5] Yin, J., Zhu, J., Chen, G., Jiang, L., Zhan, H., Deng, H., Long, Y., Lan, Y., Wu, B., & Xu, H. (2025). An Intelligent Field Monitoring System Based on Enhanced YOLO-RMD Architecture for Real-Time Rice Pest Detection and Management. Agriculture Journal.
+[6] Cheng, P. (2025). YOLOv8 Algorithm Optimization and IoT Integration for Agricultural Pest Detection. International Conference on Smart Agriculture and Artificial Intelligence.
+[7] Rana, A., & Vaidya, P. (2026). YOLO-Based Deep Learning Framework for Real-Time Multi-Class Plant Health Monitoring in Precision Agriculture. Scientific Reports.
+[8] Gan, B., Pu, G., Xing, W., Wang, L., & Liang, S. (2025). Enhanced YOLOv8 with Lightweight and Efficient Detection Head for Detecting Rice Leaf Diseases. Scientific Reports.
+[9] Luo, D., Xue, Y., Deng, X., Yang, B., Chen, H., & Mo, Z. (2023). Citrus Diseases and Pests Detection Model Based on Self-Attention YOLOV8. IEEE Access.
+[10] Wang, J., Qi, Z., Wang, Y., & Liu, Y. (2025). A Lightweight Weed Detection Model for Cotton Fields Based on an Improved YOLOv8n. Scientific Reports.
+

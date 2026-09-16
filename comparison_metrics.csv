@@ -1,0 +1,2 @@
+Model,mAP@0.5,Precision,Recall,Params,Size
+YOLOv8n (40 Classes),35.9%,23.9%,68.7%,3.0M,6.3 MB
