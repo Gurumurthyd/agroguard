@@ -46,6 +46,8 @@ frontend/build/
 # Training runs & checkpoints
 runs/
 *.pt.cache
+datasets/merged_pest_dataset/
+datasets/all_crops/
 
 # Operating System & IDE
 .DS_Store

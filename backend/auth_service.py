@@ -127,51 +127,114 @@ def verify_otp_hash(otp_code: str, stored_hash: str) -> bool:
 
 
 # -------------------------------------------------------------------
-# Email Dispatcher Service (Gmail SMTP / SendGrid with Dev Fallback)
+# -------------------------------------------------------------------
+# Email Dispatcher Service (Gmail SMTP / Standard SMTP)
 # -------------------------------------------------------------------
 def send_otp_email(to_email: str, otp_code: str) -> Tuple[bool, Optional[str]]:
     """
-    Dispatches OTP via real SMTP (e.g. Gmail SMTP) if credentials exist in .env.
-    Returns (True, None) if sent via SMTP, or (False, reason) if using dev fallback.
+    Dispatches OTP via real SMTP (e.g. Gmail SMTP) using credentials in .env.
+    Returns (True, None) if sent via SMTP, or (False, error_reason).
     """
-    smtp_host = os.getenv("SMTP_HOST")
-    smtp_port = int(os.getenv("SMTP_PORT", "587"))
-    smtp_user = os.getenv("SMTP_USER")
-    smtp_password = os.getenv("SMTP_PASSWORD")
-    from_email = os.getenv("SMTP_FROM_EMAIL", smtp_user or "no-reply@agroguard.org")
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(override=True)
+    except Exception:
+        pass
 
-    subject = "🔑 AgroGuard Password Reset Verification Code (OTP)"
+    smtp_host = os.getenv("SMTP_HOST", "smtp.gmail.com")
+    smtp_port = int(os.getenv("SMTP_PORT", "587"))
+    smtp_user = os.getenv("SMTP_USER", "").strip()
+    smtp_password = os.getenv("SMTP_PASSWORD", "").strip()
+    from_email = os.getenv("SMTP_FROM_EMAIL", "").strip() or smtp_user or "no-reply@agroguard.org"
+
+    subject = "AgroGuard - Password Reset OTP"
     text_content = (
-        f"Hello Farmer,\n\n"
-        f"Your one-time password (OTP) to reset your AgroGuard account password is:\n\n"
-        f"  🔑 {otp_code}\n\n"
-        f"This code will expire in 10 minutes. If you did not request a password reset, please ignore this email.\n\n"
-        f"Best regards,\nAgroGuard ICAR Advisory Team"
+        f"Your AgroGuard verification OTP is: {otp_code}\n\n"
+        f"This OTP is valid for 5 minutes.\n"
+        f"Please do not share this OTP with anyone."
+    )
+    html_content = (
+        f"""<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AgroGuard - Password Reset OTP</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 24px; color: #1e293b;">
+  <div style="max-width: 520px; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 32px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+    <div style="display: flex; align-items: center; margin-bottom: 20px;">
+      <h2 style="color: #15803d; margin: 0; font-size: 22px; font-weight: 800;">🌾 AgroGuard</h2>
+    </div>
+    <p style="color: #334155; font-size: 15px; line-height: 1.6; margin-bottom: 20px;">
+      Your AgroGuard verification OTP is:
+    </p>
+    <div style="text-align: center; margin: 28px 0;">
+      <span style="display: inline-block; font-size: 34px; font-weight: 900; letter-spacing: 8px; color: #15803d; background: #f0fdf4; padding: 14px 32px; border-radius: 12px; border: 1.5px solid #86efac; font-family: monospace;">
+        {otp_code}
+      </span>
+    </div>
+    <p style="color: #475569; font-size: 14px; margin-bottom: 6px;">
+      ⏱️ This OTP is <strong>valid for 5 minutes</strong>.
+    </p>
+    <p style="color: #e11d48; font-size: 13px; font-weight: 600; margin-bottom: 24px;">
+      ⚠️ Please do not share this OTP with anyone.
+    </p>
+    <div style="border-top: 1px solid #f1f5f9; padding-top: 16px; font-size: 12px; color: #94a3b8;">
+      If you did not request a password reset, you can safely ignore this email.
+    </div>
+  </div>
+</body>
+</html>"""
     )
 
-    print(f"\n=======================================================")
-    print(f"[AgroGuard OTP Dispatcher] Target Email: {to_email}")
-    print(f"[AgroGuard OTP Dispatcher] OTP Code: >>> {otp_code} <<<")
-    print(f"=======================================================\n")
+    if not smtp_user or not smtp_password or "your-email" in smtp_user:
+        err_reason = "SMTP credentials not configured in .env (SMTP_USER and SMTP_PASSWORD required)."
+        print(f"[AgroGuard Email Error] {err_reason}")
+        return False, err_reason
 
-    if smtp_host and smtp_user and smtp_password and "your-email" not in smtp_user:
+    clean_password = smtp_password.replace(" ", "").strip()
+
+    def _attempt_dispatch(port: int, use_ssl: bool) -> Tuple[bool, Optional[str]]:
         try:
             msg = MIMEMultipart("alternative")
             msg["Subject"] = subject
             msg["From"] = from_email
             msg["To"] = to_email
             msg.attach(MIMEText(text_content, "plain"))
+            msg.attach(MIMEText(html_content, "html"))
 
-            with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as server:
-                server.starttls()
-                server.login(smtp_user, smtp_password)
-                server.sendmail(from_email, [to_email], msg.as_string())
-            print(f"[AgroGuard Email] Successfully dispatched real OTP email via SMTP to {to_email}")
+            if use_ssl or port == 465:
+                with smtplib.SMTP_SSL(smtp_host, port, timeout=15) as server:
+                    server.login(smtp_user, clean_password)
+                    server.sendmail(from_email, [to_email], msg.as_string())
+            else:
+                with smtplib.SMTP(smtp_host, port, timeout=15) as server:
+                    server.ehlo()
+                    server.starttls()
+                    server.ehlo()
+                    server.login(smtp_user, clean_password)
+                    server.sendmail(from_email, [to_email], msg.as_string())
+
+            print(f"[AgroGuard Email] Successfully delivered real OTP email to {to_email}")
             return True, None
+        except smtplib.SMTPAuthenticationError as auth_err:
+            return False, f"SMTP Authentication failed: Invalid username or App Password. ({auth_err})"
         except Exception as err:
-            err_msg = f"SMTP Send Error: {err}"
-            print(f"[AgroGuard Email Error] Could not send email via SMTP: {err_msg}")
-            return False, err_msg
-    
-    # Dev mode fallback
-    return False, "SMTP credentials not configured in .env"
+            return False, f"SMTP Connection Error on port {port}: {err}"
+
+    # Primary attempt
+    is_ssl_primary = (smtp_port == 465)
+    success, err_msg = _attempt_dispatch(smtp_port, is_ssl_primary)
+
+    # If failed with a connection/disconnection issue and was port 587, try fallback to 465 SSL
+    if not success and "Authentication failed" not in (err_msg or ""):
+        fallback_port = 465 if smtp_port != 465 else 587
+        print(f"[AgroGuard Email] Retrying email dispatch using fallback port {fallback_port}...")
+        success, fallback_err = _attempt_dispatch(fallback_port, fallback_port == 465)
+        if success:
+            return True, None
+        err_msg = fallback_err or err_msg
+
+    if not success:
+        print(f"[AgroGuard Email Error] {err_msg}")
+    return success, err_msg

@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar.jsx';
+import Footer from './components/Footer.jsx';
 import ChatbotWidget from './components/ChatbotWidget.jsx';
+import CropBackground from './components/CropBackground.jsx';
+import IcarVerificationModal from './components/IcarVerificationModal.jsx';
 import IntroPage from './pages/IntroPage.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Detection from './pages/Detection.jsx';
@@ -12,6 +15,7 @@ import { ShieldCheck, Cpu, Database, Sprout } from 'lucide-react';
 const VALID_TABS = ['intro', 'dashboard', 'detection', 'profile', 'analytics', 'login'];
 
 export default function App() {
+  const [isIcarModalOpen, setIsIcarModalOpen] = useState(false);
   const [farmerUser, setFarmerUser] = useState(() => {
     const saved = localStorage.getItem('agroguard_farmer');
     if (saved) {
@@ -106,7 +110,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] flex flex-col font-sans transition-colors duration-300">
+    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] flex flex-col font-sans transition-colors duration-300 relative overflow-x-hidden">
+      {/* Agricultural Background Overlay (Crop Motifs & Light Mesh) */}
+      <CropBackground />
+
       {/* Fixed Navigation Header */}
       <Navbar
         activeTab={activeTab}
@@ -115,10 +122,11 @@ export default function App() {
         onLogout={handleLogout}
         theme={theme}
         toggleTheme={toggleTheme}
+        onOpenIcarModal={() => setIsIcarModalOpen(true)}
       />
 
       {/* Main Page Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-24 pb-20">
+      <main className={`flex-1 w-full relative z-10 ${activeTab === 'intro' ? 'pt-16 pb-16' : 'max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-16'}`}>
         {activeTab === 'intro' && (
           <IntroPage
             setActiveTab={setActiveTab}
@@ -143,6 +151,8 @@ export default function App() {
           <Detection
             onDetectionComplete={setRecentDetection}
             farmerUser={farmerUser}
+            setActiveTab={setActiveTab}
+            onOpenIcarModal={() => setIsIcarModalOpen(true)}
           />
         )}
         {activeTab === 'profile' && (
@@ -160,23 +170,18 @@ export default function App() {
         {activeTab === 'analytics' && <Analytics />}
       </main>
 
-      {/* Minimal Clean Footer */}
-      <footer className="bg-[#070B14] border-t border-[rgba(255,255,255,0.08)] py-6 px-4 sm:px-6 text-xs text-slate-400 select-none">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm">
-              <Sprout className="w-4 h-4" />
-            </div>
-            <span className="font-bold text-white text-sm tracking-tight">AgroGuard</span>
-            <span className="text-slate-600">•</span>
-            <span className="text-slate-400 text-xs">Pest Detection & Smart Advisory</span>
-          </div>
+      {/* ICAR Verification Explanation Modal */}
+      <IcarVerificationModal
+        isOpen={isIcarModalOpen}
+        onClose={() => setIsIcarModalOpen(false)}
+        onNavigateToDetection={() => setActiveTab('detection')}
+      />
 
-          <div className="text-slate-500 text-xs text-center md:text-right">
-            © 2026 AgroGuard Platform. Verified ICAR Advisory & YOLOv8 Edge.
-          </div>
-        </div>
-      </footer>
+      {/* Comprehensive Rich Footer with Terms & Conditions and Privacy Policy */}
+      <Footer 
+        setActiveTab={setActiveTab} 
+        onOpenIcarModal={() => setIsIcarModalOpen(true)} 
+      />
 
       {/* Floating AI Agronomic Chatbot Assistant */}
       <ChatbotWidget recentDetection={recentDetection} />

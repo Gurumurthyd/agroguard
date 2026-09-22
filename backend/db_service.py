@@ -158,13 +158,14 @@ class AgroGuardDatabaseService:
         self._write_json(data)
         return True
 
-    def save_otp(self, email: str, otp_hash: str, expires_in_seconds: int = 600):
+    def save_otp(self, email: str, otp_hash: str, expires_in_seconds: int = 300):
         email_clean = email.strip().lower()
         doc = {
             "email": email_clean,
             "otp_hash": otp_hash,
             "expires_at": time.time() + expires_in_seconds,
             "verified": False,
+            "attempts": 0,
             "created_at": time.strftime("%Y-%m-%d %H:%M:%S")
         }
         if self.use_mongo and self.db is not None:
@@ -190,18 +191,45 @@ class AgroGuardDatabaseService:
 
         return self._read_json().get("otps", {}).get(email_clean)
 
-    def mark_otp_verified(self, email: str):
+    def record_otp_attempt(self, email: str) -> int:
         email_clean = email.strip().lower()
         if self.use_mongo and self.db is not None:
             try:
-                self.db.otps.update_one({"email": email_clean}, {"$set": {"verified": True}})
+                res = self.db.otps.find_one_and_update(
+                    {"email": email_clean},
+                    {"$inc": {"attempts": 1}},
+                    return_document=True
+                )
+                if res:
+                    return res.get("attempts", 1)
+            except Exception as e:
+                print(f"MongoDB record attempt error: {e}")
+
+        data = self._read_json()
+        otp_rec = data.get("otps", {}).get(email_clean)
+        if otp_rec:
+            otp_rec["attempts"] = otp_rec.get("attempts", 0) + 1
+            self._write_json(data)
+            return otp_rec["attempts"]
+        return 1
+
+    def mark_otp_verified(self, email: str, reset_window_seconds: int = 300):
+        email_clean = email.strip().lower()
+        updates = {
+            "verified": True,
+            "expires_at": time.time() + reset_window_seconds,
+            "verified_at": time.strftime("%Y-%m-%d %H:%M:%S")
+        }
+        if self.use_mongo and self.db is not None:
+            try:
+                self.db.otps.update_one({"email": email_clean}, {"$set": updates})
                 return
             except Exception:
                 pass
 
         data = self._read_json()
         if email_clean in data.get("otps", {}):
-            data["otps"][email_clean]["verified"] = True
+            data["otps"][email_clean].update(updates)
             self._write_json(data)
 
     def delete_otp(self, email: str):

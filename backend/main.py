@@ -50,8 +50,9 @@ chatbot_service = AgronomicChatbotService()
 db_service = AgroGuardDatabaseService()
 
 EMAIL_REGEX = re.compile(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
-PHONE_REGEX = re.compile(r"^\+?[0-9\s\-]{10,15}$")
+PHONE_REGEX = re.compile(r"^\d{10}$")
 NAME_REGEX = re.compile(r"^[a-zA-Z\s\.\-']{2,60}$")
+LOCATION_REGEX = re.compile(r"^[a-zA-Z0-9\s\.\-',/]{2,100}$")
 OTP_REGEX = re.compile(r"^\d{6}$")
 
 # -------------------------------------------------------------------
@@ -126,6 +127,7 @@ def serve_frontend_or_api():
 # Auth Endpoints
 # -------------------------------------------------------------------
 @app.post("/api/auth/signup")
+@app.post("/api/auth/register")
 def signup_farmer(req: SignupRequest):
     name = req.name.strip()
     if len(name) < 2 or not NAME_REGEX.match(name):
@@ -135,16 +137,31 @@ def signup_farmer(req: SignupRequest):
     if not EMAIL_REGEX.match(email):
         raise HTTPException(status_code=400, detail="Invalid email address format.")
 
-    phone = req.phone.strip() if req.phone else ""
-    if phone and not PHONE_REGEX.match(phone):
-        raise HTTPException(status_code=400, detail="Invalid mobile phone number.")
+    raw_phone = req.phone.strip() if req.phone else ""
+    phone_clean = re.sub(r"[\s\-\(\)\+]", "", raw_phone)
+    if phone_clean.startswith("91") and len(phone_clean) == 12:
+        phone_clean = phone_clean[2:]
+    if phone_clean and not PHONE_REGEX.match(phone_clean):
+        raise HTTPException(status_code=400, detail="Mobile phone number must be strictly 10 digits (e.g. 9876543210).")
+    phone = phone_clean
 
-    if len(req.password.strip()) < 6:
-        raise HTTPException(status_code=400, detail="Password must be at least 6 characters long.")
+    location = (req.location or "Telangana").strip()
+    if not location:
+        location = "Telangana"
+    if len(location) < 2 or not LOCATION_REGEX.match(location):
+        raise HTTPException(status_code=400, detail="Location / District must contain letters or digits (at least 2 chars).")
+
+    if len(req.password.strip()) < 8:
+        raise HTTPException(status_code=400, detail="Password must be at least 8 characters long.")
 
     existing = db_service.get_farmer_by_email(email)
     if existing and existing.get("password_hash"):
         raise HTTPException(status_code=400, detail="An account with this email already exists. Please log in.")
+
+    if phone:
+        existing_phone = db_service.get_farmer_profile(phone)
+        if existing_phone and existing_phone.get("password_hash") and existing_phone.get("email", "").lower() != email:
+            raise HTTPException(status_code=400, detail="An account with this mobile phone number already exists. Please log in or use another number.")
 
     pwd_hash, salt = hash_password(req.password)
     farmer_data = {
@@ -152,7 +169,7 @@ def signup_farmer(req: SignupRequest):
         "name": name,
         "email": email,
         "phone": phone,
-        "location": req.location.strip() if req.location else "Telangana",
+        "location": location,
         "farmSize": str(req.farmSize or req.farm_size or "5").strip(),
         "crops": req.crops or ["Rice", "Cotton"],
         "password_hash": pwd_hash,
@@ -160,25 +177,42 @@ def signup_farmer(req: SignupRequest):
         "created_at": time.strftime("%Y-%m-%d %H:%M:%S")
     }
     db_service.save_farmer_profile(farmer_data)
-    return {"status": "success", "message": "Profile created — please log in to continue", "email": email}
+    token = create_jwt_token({"sub": farmer_data["id"], "email": email})
+    farmer_payload = {k: farmer_data.get(k) for k in ["id", "name", "email", "phone", "location", "farmSize"]}
+    return {
+        "status": "success",
+        "message": "Profile created successfully!",
+        "token": token,
+        "farmer": farmer_payload,
+        "email": email
+    }
 
 
 @app.post("/api/auth/login")
 def login_farmer_email(req: LoginRequest):
-    email = req.email.strip().lower()
-    if not email or not req.password:
-        raise HTTPException(status_code=401, detail="Incorrect email or password")
+    identifier = req.email.strip()
+    if not identifier or not req.password:
+        raise HTTPException(status_code=401, detail="Incorrect email, phone, or password")
 
-    farmer = db_service.get_farmer_by_email(email)
+    farmer = db_service.get_farmer_profile(identifier)
+    if not farmer:
+        # Also attempt phone lookup with clean digits if user entered formatted phone
+        clean_id = re.sub(r"[\s\-\(\)\+]", "", identifier)
+        if clean_id.startswith("91") and len(clean_id) == 12:
+            clean_id = clean_id[2:]
+        if clean_id:
+            farmer = db_service.get_farmer_profile(clean_id)
+
     if not farmer or not farmer.get("password_hash") or not farmer.get("salt"):
-        raise HTTPException(status_code=401, detail="Incorrect email or password")
+        raise HTTPException(status_code=401, detail="Incorrect email, phone, or password")
 
     if not verify_password(req.password, farmer["password_hash"], farmer["salt"]):
-        raise HTTPException(status_code=401, detail="Incorrect email or password")
+        raise HTTPException(status_code=401, detail="Incorrect email, phone, or password")
 
     farmer_payload = {k: farmer.get(k) for k in ["id", "name", "email", "phone", "location", "farmSize"]}
-    token = create_jwt_token({"sub": farmer.get("id"), "email": email})
+    token = create_jwt_token({"sub": farmer.get("id"), "email": farmer.get("email", identifier)})
     return {"status": "success", "token": token, "farmer": farmer_payload}
+
 
 
 @app.post("/api/auth/forgot-password")
@@ -187,62 +221,84 @@ def request_forgot_password(req: ForgotPasswordRequest):
     if not EMAIL_REGEX.match(email):
         raise HTTPException(status_code=400, detail="Invalid email address format.")
 
-    if not db_service.check_rate_limit(email, limit=15, window_seconds=900):
-        raise HTTPException(status_code=429, detail="Too many reset attempts. Wait 15 minutes.")
+    if not db_service.check_rate_limit(email, limit=5, window_seconds=900):
+        raise HTTPException(status_code=429, detail="Too many reset attempts. Please wait 15 minutes before trying again.")
 
-    if not db_service.get_farmer_by_email(email):
-        raise HTTPException(status_code=404, detail="No registered farmer profile found for this email address.")
+    farmer = db_service.get_farmer_by_email(email)
+    if not farmer:
+        raise HTTPException(status_code=404, detail="No registered account found with this email address. Please check your email or register.")
 
     otp_code = generate_otp()
-    db_service.save_otp(email, hash_otp(otp_code), expires_in_seconds=600)
-    sent_via_smtp, _ = send_otp_email(email, otp_code)
+    db_service.save_otp(email, hash_otp(otp_code), expires_in_seconds=300)
+    sent_via_smtp, smtp_err = send_otp_email(email, otp_code)
 
-    resp = {
-        "status": "success",
-        "message": f"Verification OTP sent to {email}.",
-        "expires_in_seconds": 600,
-        "sent_via_smtp": sent_via_smtp
-    }
     if not sent_via_smtp:
-        resp.update({"dev_otp": otp_code, "message": f"OTP generated for {email}! (Local Test Code: {otp_code})"})
-    return resp
+        if smtp_err and "SMTP credentials not configured" in smtp_err:
+            raise HTTPException(
+                status_code=500,
+                detail="Backend email service is not configured in .env. Please configure SMTP_USER and SMTP_PASSWORD in .env."
+            )
+        else:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Failed to send email to {email}: {smtp_err}"
+            )
+
+    return {
+        "status": "success",
+        "message": f"A verification OTP has been sent directly to {email}. Please check your inbox (and spam folder).",
+        "expires_in_seconds": 300
+    }
 
 
 @app.post("/api/auth/verify-otp")
 def verify_forgot_password_otp(req: VerifyOTPRequest):
     email, otp_code = req.email.strip().lower(), req.otp.strip()
+    if not otp_code or len(otp_code) != 6 or not otp_code.isdigit():
+        raise HTTPException(status_code=400, detail="OTP code must be strictly 6 digits.")
+
     otp_rec = db_service.get_otp(email)
     if not otp_rec:
-        raise HTTPException(status_code=400, detail="No active OTP found.")
+        raise HTTPException(status_code=400, detail="Invalid or expired OTP. Please request a new code.")
 
     if time.time() > otp_rec.get("expires_at", 0):
         db_service.delete_otp(email)
-        raise HTTPException(status_code=400, detail="OTP has expired.")
+        raise HTTPException(status_code=400, detail="OTP has expired. Please request a new code.")
+
+    attempts = db_service.record_otp_attempt(email)
+    if attempts > 5:
+        db_service.delete_otp(email)
+        raise HTTPException(status_code=400, detail="Maximum verification attempts exceeded. Please request a new OTP.")
 
     if not verify_otp_hash(otp_code, otp_rec.get("otp_hash", "")):
-        raise HTTPException(status_code=400, detail="Invalid OTP code.")
+        remaining = max(0, 5 - attempts)
+        raise HTTPException(status_code=400, detail=f"Incorrect OTP code. {remaining} attempt(s) remaining.")
 
-    db_service.mark_otp_verified(email)
-    return {"status": "success", "message": "OTP verified successfully."}
+    db_service.mark_otp_verified(email, reset_window_seconds=300)
+    return {"status": "success", "message": "OTP verified successfully. Please enter your new password."}
 
 
 @app.post("/api/auth/reset-password")
 def reset_password(req: ResetPasswordRequest):
     email, otp_code, new_pwd = req.email.strip().lower(), req.otp.strip(), req.new_password.strip()
-    if len(new_pwd) < 6:
-        raise HTTPException(status_code=400, detail="New password must be at least 6 characters.")
+    if len(new_pwd) < 8:
+        raise HTTPException(status_code=400, detail="New password must be at least 8 characters long.")
 
     otp_rec = db_service.get_otp(email)
     if not otp_rec or not otp_rec.get("verified"):
-        if not otp_rec or time.time() > otp_rec.get("expires_at", 0) or not verify_otp_hash(otp_code, otp_rec.get("otp_hash", "")):
-            raise HTTPException(status_code=400, detail="OTP verification failed or expired.")
+        raise HTTPException(status_code=400, detail="OTP verification required. Please verify your OTP first.")
+
+    if time.time() > otp_rec.get("expires_at", 0):
+        db_service.delete_otp(email)
+        raise HTTPException(status_code=400, detail="Password reset session expired. Please request a new OTP.")
 
     pwd_hash, salt = hash_password(new_pwd)
     if not db_service.update_farmer_password(email, pwd_hash, salt):
-        raise HTTPException(status_code=500, detail="Failed to update password.")
+        raise HTTPException(status_code=500, detail="Failed to update password. Please try again.")
 
+    # Invalidate OTP immediately so it cannot be reused
     db_service.delete_otp(email)
-    return {"status": "success", "message": "Password updated successfully!"}
+    return {"status": "success", "message": "Password updated successfully! Please log in with your new password."}
 
 
 # -------------------------------------------------------------------
@@ -262,12 +318,15 @@ async def detect_pest(file: UploadFile = File(...), crop_filter: str = Form("All
         except Exception:
             raise HTTPException(status_code=400, detail="Corrupted image file.")
 
-        annotated_img, detections, latency_ms = model_service.predict(image=image, crop_filter=crop_filter, conf_threshold=conf_threshold)
+        annotated_img, detections, latency_ms, image_meta = model_service.predict(image=image, crop_filter=crop_filter, conf_threshold=conf_threshold)
         buf = io.BytesIO()
         annotated_img.save(buf, format="JPEG")
         
         return {
             "status": "success",
+            "image_type": image_meta.get("image_type", "pest_detected" if detections else "healthy_leaf"),
+            "result_title": image_meta.get("title", "Detection Complete"),
+            "result_message": image_meta.get("message", ""),
             "annotated_image": f"data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode('utf-8')}",
             "detections_count": len(detections),
             "detections": detections,
@@ -311,6 +370,22 @@ def get_gallery():
             except Exception:
                 pass
     return {"total_count": len(items), "items": items}
+
+
+@app.get("/api/download-report")
+def download_project_report():
+    pdf_path = Path(__file__).parent.parent / "AgroGuard_Complete_10_Page_Project_Report.pdf"
+    if not pdf_path.exists():
+        pdf_path = Path(__file__).parent.parent / "AgroGuard_Complete_Project_Report.pdf"
+    if not pdf_path.exists():
+        raise HTTPException(status_code=404, detail="Project report PDF not found.")
+    return FileResponse(
+        path=str(pdf_path),
+        filename="AgroGuard_Complete_10_Page_Project_Report.pdf",
+        media_type="application/pdf"
+    )
+
+
 
 
 @app.post("/api/chat")

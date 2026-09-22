@@ -6,15 +6,16 @@ import {
 } from 'lucide-react';
 
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-const PHONE_REGEX = /^\+?[0-9\s\-]{10,15}$/;
+const PHONE_REGEX = /^\d{10}$/;
 const NAME_REGEX = /^[a-zA-Z\s\.\-']{2,60}$/;
+const LOCATION_REGEX = /^[a-zA-Z0-9\s\.\-',/]{2,100}$/;
 
 const getPasswordStrength = (pwd) => {
   if (!pwd) return { score: 0, label: '', color: 'bg-slate-700' };
-  if (pwd.length < 6) return { score: 1, label: 'Too Short (Min 6)', color: 'bg-rose-500' };
+  if (pwd.length < 8) return { score: 1, label: 'Too Short (Min 8 Chars)', color: 'bg-rose-500' };
   let score = 2;
-  if (/[A-Z]/.test(pwd) || /[0-9]/.test(pwd)) score += 1;
-  if (/[^A-Za-z0-9]/.test(pwd) && pwd.length >= 8) score += 1;
+  if (/[A-Z]/.test(pwd) && /[0-9]/.test(pwd)) score += 1;
+  if (/[^A-Za-z0-9]/.test(pwd) && pwd.length >= 10) score += 1;
 
   if (score === 2) return { score: 2, label: 'Fair', color: 'bg-amber-500' };
   if (score === 3) return { score: 3, label: 'Good', color: 'bg-teal-400' };
@@ -37,7 +38,6 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
   const [fpStep, setFpStep] = useState(1);
   const [fpEmail, setFpEmail] = useState('');
   const [otpCode, setOtpCode] = useState('');
-  const [devOtp, setDevOtp] = useState(null);
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
   const [resendingOtp, setResendingOtp] = useState(false);
@@ -82,8 +82,8 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
       setLoading(false);
       return;
     }
-    if (!formData.password) {
-      setError('Please enter your password.');
+    if (!formData.password || formData.password.length < 8) {
+      setError('Password must be at least 8 characters long.');
       setLoading(false);
       return;
     }
@@ -120,7 +120,7 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
     setError(null);
 
     if (!NAME_REGEX.test(formData.name.trim())) {
-      setError('Full Name must contain only letters, spaces, dots, or hyphens.');
+      setError('Full Name must contain only letters, spaces, dots, or hyphens (at least 2 chars).');
       setLoading(false);
       return;
     }
@@ -129,13 +129,18 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
       setLoading(false);
       return;
     }
-    if (!PHONE_REGEX.test(formData.phone.trim()) || formData.phone.replace(/\D/g, '').length < 10) {
-      setError('Please enter a valid mobile phone number with at least 10 digits.');
+    let rawPhone = (formData.phone || '').trim().replace(/[\s\-\(\)\+]/g, '');
+    if (rawPhone.startsWith('91') && rawPhone.length === 12) {
+      rawPhone = rawPhone.slice(2);
+    }
+    if (!PHONE_REGEX.test(rawPhone)) {
+      setError('Mobile phone number must be strictly 10 digits (e.g. 9876543210).');
       setLoading(false);
       return;
     }
-    if (!formData.location.trim()) {
-      setError('Location / District cannot be empty.');
+    const loc = (formData.location || '').trim() || 'Telangana, India';
+    if (!LOCATION_REGEX.test(loc)) {
+      setError('Location / District must contain letters or digits (e.g. Ludhiana, Punjab).');
       setLoading(false);
       return;
     }
@@ -145,8 +150,8 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
       setLoading(false);
       return;
     }
-    if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters long.');
+    if (formData.password.length < 8) {
+      setError('Password must be at least 8 characters long.');
       setLoading(false);
       return;
     }
@@ -160,8 +165,8 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
       const payload = {
         name: formData.name.trim(),
         email: formData.email.trim(),
-        phone: formData.phone.trim(),
-        location: formData.location.trim(),
+        phone: rawPhone,
+        location: loc,
         farmSize: formData.farmSize.toString().trim(),
         password: formData.password,
       };
@@ -204,11 +209,8 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
         setFpStep(2);
-        setSuccessMessage(data.message || `OTP code requested for ${fpEmail.trim()}.`);
-        if (data.dev_otp) {
-          setDevOtp(data.dev_otp);
-          setOtpCode(data.dev_otp);
-        }
+        setSuccessMessage(data.message || `A 6-digit OTP code has been dispatched to ${fpEmail.trim()}.`);
+        setOtpCode('');
       } else {
         setError(Array.isArray(data.detail) ? data.detail.map(d => d.msg).join(', ') : (data.detail || 'No account found with this email address.'));
       }
@@ -252,8 +254,8 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
     e.preventDefault();
     setLoading(true);
     setError(null);
-    if (newPassword.length < 6) {
-      setError('Password must be at least 6 characters.');
+    if (newPassword.length < 8) {
+      setError('New password must be at least 8 characters long.');
       setLoading(false);
       return;
     }
@@ -293,11 +295,8 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        setSuccessMessage('A fresh OTP code has been sent.');
-        if (data.dev_otp) {
-          setDevOtp(data.dev_otp);
-          setOtpCode(data.dev_otp);
-        }
+        setSuccessMessage('A fresh OTP code has been sent to your email.');
+        setOtpCode('');
       } else {
         setError(data.detail || 'Failed to resend OTP.');
       }
@@ -310,25 +309,26 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
 
   const renderInputField = (icon, label, type, name, placeholder, value, onChange, required = true, togglePass = null, showPass = false) => (
     <div>
-      <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">{label}</label>
+      <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-2">{label}</label>
       <div className="relative">
-        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-emerald-400">
+        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-emerald-600 dark:text-emerald-400">
           {icon}
         </div>
         <input
           type={togglePass ? (showPass ? 'text' : 'password') : type}
           name={name}
+          maxLength={name === 'phone' ? 10 : name === 'otpCode' ? 6 : 60}
           placeholder={placeholder}
           value={value}
           onChange={onChange}
           required={required}
-          className="w-full pl-11 pr-[#40px] py-3 bg-slate-900/80 border border-slate-700/80 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all text-sm"
+          className="w-full pl-11 pr-[#40px] py-3 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all text-sm font-medium"
         />
         {togglePass && (
           <button
             type="button"
             onClick={togglePass}
-            className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-emerald-400 transition-colors"
+            className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-emerald-500 transition-colors"
           >
             {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
@@ -340,32 +340,32 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
   const pwdStrength = getPasswordStrength(mode === 'register' ? formData.password : newPassword);
 
   return (
-    <div className="w-full max-w-xl mx-auto bg-slate-800/90 backdrop-blur-xl border border-slate-700/60 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+    <div className="w-full max-w-xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-xl dark:shadow-2xl relative overflow-hidden text-slate-900 dark:text-white transition-colors duration-300">
       {/* Header */}
       <div className="text-center mb-6">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 mb-3">
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 mb-3">
           {mode === 'login' ? <LogIn className="w-6 h-6" /> : mode === 'register' ? <UserPlus className="w-6 h-6" /> : <KeyRound className="w-6 h-6" />}
         </div>
-        <h2 className="text-2xl font-bold text-white tracking-tight">
+        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           {mode === 'login' ? 'Welcome Back' : mode === 'register' ? 'Register Farmer Account' : 'Password Recovery'}
         </h2>
-        <p className="text-slate-400 text-xs mt-1">
+        <p className="text-slate-600 dark:text-slate-300 text-xs mt-1.5 font-medium">
           {mode === 'login' ? 'Access your AgroGuard AI crop health portal' : mode === 'register' ? 'Join thousands of farmers protecting crop yields' : 'Reset your AgroGuard password securely'}
         </p>
       </div>
 
       {/* Mode Switches */}
       {mode !== 'forgot_password' && (
-        <div className="flex bg-slate-900/60 p-1.5 rounded-2xl mb-6 border border-slate-700/50">
+        <div className="flex bg-slate-100 dark:bg-slate-950 p-1.5 rounded-2xl mb-6 border border-slate-200 dark:border-slate-800">
           <button
             onClick={() => handleSwitchMode('login')}
-            className={`flex-1 py-2.5 rounded-xl font-medium text-xs transition-all flex items-center justify-center gap-2 ${mode === 'login' ? 'bg-emerald-500 text-slate-950 font-bold shadow-lg shadow-emerald-500/20' : 'text-slate-400 hover:text-white'}`}
+            className={`flex-1 py-2.5 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 ${mode === 'login' ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/25' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}
           >
             <LogIn className="w-4 h-4" /> Sign In
           </button>
           <button
             onClick={() => handleSwitchMode('register')}
-            className={`flex-1 py-2.5 rounded-xl font-medium text-xs transition-all flex items-center justify-center gap-2 ${mode === 'register' ? 'bg-emerald-500 text-slate-950 font-bold shadow-lg shadow-emerald-500/20' : 'text-slate-400 hover:text-white'}`}
+            className={`flex-1 py-2.5 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 ${mode === 'register' ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/25' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}
           >
             <UserPlus className="w-4 h-4" /> Create Account
           </button>
@@ -374,26 +374,26 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
 
       {/* Banners */}
       {error && (
-        <div className="mb-5 p-4 bg-rose-500/10 border border-rose-500/30 rounded-2xl text-rose-300 text-xs flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-400 mt-0.5" />
-          <div className="flex-1">{error}</div>
+        <div className="mb-5 p-4 bg-rose-500/10 border border-rose-500/30 rounded-2xl text-rose-700 dark:text-rose-300 text-xs flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-600 dark:text-rose-400 mt-0.5" />
+          <div className="flex-1 font-medium">{error}</div>
         </div>
       )}
       {successMessage && (
-        <div className="mb-5 p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-emerald-300 text-xs flex items-start gap-3">
-          <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-emerald-400 mt-0.5" />
-          <div className="flex-1">{successMessage}</div>
+        <div className="mb-5 p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-emerald-800 dark:text-emerald-300 text-xs flex items-start gap-3">
+          <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
+          <div className="flex-1 font-medium">{successMessage}</div>
         </div>
       )}
 
       {/* LOGIN FORM */}
       {mode === 'login' && (
         <form onSubmit={handleLoginSubmit} className="space-y-4">
-          {renderInputField(<Mail className="w-5 h-5" />, 'Email Address', 'email', 'email', 'e.g. farmer@example.com', formData.email, e => setFormData({ ...formData, email: e.target.value }))}
-          {renderInputField(<Lock className="w-5 h-5" />, 'Password', 'password', 'password', '••••••••', formData.password, e => setFormData({ ...formData, password: e.target.value }), true, () => setShowPassword(!showPassword), showPassword)}
+          {renderInputField(<Mail className="w-5 h-5" />, 'Email Address', 'email', 'email', 'Enter email address', formData.email, e => setFormData({ ...formData, email: e.target.value }))}
+          {renderInputField(<Lock className="w-5 h-5" />, 'Password (Min 8 Chars)', 'password', 'password', '••••••••', formData.password, e => setFormData({ ...formData, password: e.target.value }), true, () => setShowPassword(!showPassword), showPassword)}
 
           <div className="flex justify-end">
-            <button type="button" onClick={() => handleSwitchMode('forgot_password')} className="text-xs text-emerald-400 hover:text-emerald-300 font-medium">
+            <button type="button" onClick={() => handleSwitchMode('forgot_password')} className="text-xs text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-bold">
               Forgot Password?
             </button>
           </div>
@@ -401,7 +401,7 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl transition-all shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 text-sm disabled:opacity-50"
+            className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl transition-all shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 text-sm disabled:opacity-50"
           >
             {loading ? <RefreshCw className="w-5 h-5 animate-spin" /> : <><LogIn className="w-5 h-5" /> Sign In to Portal</>}
           </button>
@@ -413,35 +413,35 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
         <form onSubmit={handleSignupSubmit} className="space-y-4">
           {signupSuccess ? (
             <div className="text-center py-6 space-y-4">
-              <CheckCircle2 className="w-16 h-16 text-emerald-400 mx-auto" />
-              <h3 className="text-lg font-bold text-white">Registration Complete!</h3>
-              <p className="text-slate-300 text-xs max-w-sm mx-auto">Your farmer profile is created. Click below to sign in with your credentials.</p>
+              <CheckCircle2 className="w-16 h-16 text-emerald-500 mx-auto" />
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Registration Complete!</h3>
+              <p className="text-slate-600 dark:text-slate-300 text-xs max-w-sm mx-auto font-medium">Your farmer profile is created. Click below to sign in with your credentials.</p>
               <button
                 type="button"
                 onClick={() => handleSwitchMode('login')}
-                className="py-3 px-6 bg-emerald-500 text-slate-950 font-bold rounded-xl text-xs hover:bg-emerald-400 transition-all shadow-lg"
+                className="py-3 px-6 bg-emerald-500 text-slate-950 font-extrabold rounded-xl text-xs hover:bg-emerald-400 transition-all shadow-lg"
               >
                 Go to Sign In
               </button>
             </div>
           ) : (
             <>
-              {renderInputField(<User className="w-5 h-5" />, 'Full Name', 'text', 'name', 'e.g. Ramesh Kumar', formData.name, e => setFormData({ ...formData, name: e.target.value }))}
-              {renderInputField(<Mail className="w-5 h-5" />, 'Email Address', 'email', 'email', 'e.g. farmer@example.com', formData.email, e => setFormData({ ...formData, email: e.target.value }))}
-              {renderInputField(<Phone className="w-5 h-5" />, 'Phone Number', 'tel', 'phone', 'e.g. +91 98765 43210', formData.phone, e => setFormData({ ...formData, phone: e.target.value }))}
+              {renderInputField(<User className="w-5 h-5" />, 'Full Name', 'text', 'name', 'Enter farmer full name', formData.name, e => setFormData({ ...formData, name: e.target.value.replace(/[^a-zA-Z\s\.\-']/g, '') }))}
+              {renderInputField(<Mail className="w-5 h-5" />, 'Email Address', 'email', 'email', 'Enter email address', formData.email, e => setFormData({ ...formData, email: e.target.value }))}
+              {renderInputField(<Phone className="w-5 h-5" />, 'Mobile Number (Strictly 10 Digits)', 'tel', 'phone', 'Enter 10-digit mobile number', formData.phone, e => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, '').slice(0, 10) }))}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {renderInputField(<MapPin className="w-5 h-5" />, 'Location / District', 'text', 'location', 'e.g. Ludhiana, Punjab', formData.location, e => setFormData({ ...formData, location: e.target.value }))}
-                {renderInputField(<Layers className="w-5 h-5" />, 'Farm Size (Acres)', 'number', 'farmSize', 'e.g. 5.0', formData.farmSize, e => setFormData({ ...formData, farmSize: e.target.value }))}
+                {renderInputField(<MapPin className="w-5 h-5" />, 'Location / District (Letters Only)', 'text', 'location', 'Enter district and state', formData.location, e => setFormData({ ...formData, location: e.target.value.replace(/[^a-zA-Z\s\.\-']/g, '') }))}
+                {renderInputField(<Layers className="w-5 h-5" />, 'Farm Size (Acres)', 'number', 'farmSize', 'Enter farm size in acres', formData.farmSize, e => setFormData({ ...formData, farmSize: e.target.value }))}
               </div>
-              {renderInputField(<Lock className="w-5 h-5" />, 'Password', 'password', 'password', '••••••••', formData.password, e => setFormData({ ...formData, password: e.target.value }), true, () => setShowPassword(!showPassword), showPassword)}
+              {renderInputField(<Lock className="w-5 h-5" />, 'Password (Min 8 Chars)', 'password', 'password', '••••••••', formData.password, e => setFormData({ ...formData, password: e.target.value }), true, () => setShowPassword(!showPassword), showPassword)}
               
               {formData.password && (
                 <div className="space-y-1">
-                  <div className="flex justify-between text-xs text-slate-400 font-medium">
+                  <div className="flex justify-between text-xs text-slate-600 dark:text-slate-400 font-semibold">
                     <span>Password Strength:</span>
-                    <span className="text-white">{pwdStrength.label}</span>
+                    <span className="text-slate-900 dark:text-white font-bold">{pwdStrength.label}</span>
                   </div>
-                  <div className="h-1.5 w-full bg-slate-700 rounded-full overflow-hidden">
+                  <div className="h-1.5 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                     <div className={`h-full ${pwdStrength.color} transition-all duration-300`} style={{ width: `${(pwdStrength.score / 4) * 100}%` }} />
                   </div>
                 </div>
@@ -452,7 +452,7 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl transition-all shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 text-sm disabled:opacity-50 mt-2"
+                className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl transition-all shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 text-sm disabled:opacity-50 mt-2"
               >
                 {loading ? <RefreshCw className="w-5 h-5 animate-spin" /> : <><UserPlus className="w-5 h-5" /> Complete Registration</>}
               </button>
@@ -470,7 +470,7 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-sm disabled:opacity-50"
+                className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-sm disabled:opacity-50"
               >
                 {loading ? <RefreshCw className="w-5 h-5 animate-spin" /> : 'Send OTP Code'}
               </button>
@@ -479,21 +479,16 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
 
           {fpStep === 2 && (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
-              {devOtp && (
-                <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-300 text-xs">
-                  <span className="font-bold">Dev/Test OTP:</span> <code className="bg-slate-950 px-2 py-0.5 rounded font-mono text-emerald-400 text-sm">{devOtp}</code>
-                </div>
-              )}
               {renderInputField(<KeyRound className="w-5 h-5" />, 'Enter 6-Digit OTP Code', 'text', 'otpCode', '123456', otpCode, e => setOtpCode(e.target.value))}
               <div className="flex justify-between items-center text-xs">
-                <button type="button" onClick={handleResendOtp} disabled={resendingOtp} className="text-emerald-400 hover:text-emerald-300 font-medium">
+                <button type="button" onClick={handleResendOtp} disabled={resendingOtp} className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 font-bold">
                   {resendingOtp ? 'Resending...' : 'Resend OTP Code'}
                 </button>
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-sm disabled:opacity-50"
+                className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-sm disabled:opacity-50"
               >
                 {loading ? <RefreshCw className="w-5 h-5 animate-spin" /> : 'Verify Code'}
               </button>
@@ -507,7 +502,7 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-sm disabled:opacity-50"
+                className="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-sm disabled:opacity-50"
               >
                 {loading ? <RefreshCw className="w-5 h-5 animate-spin" /> : 'Reset Password'}
               </button>
@@ -516,12 +511,12 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
 
           {fpStep === 5 && (
             <div className="text-center py-6 space-y-4">
-              <CheckCircle2 className="w-16 h-16 text-emerald-400 mx-auto" />
-              <h3 className="text-lg font-bold text-white">Password Updated!</h3>
+              <CheckCircle2 className="w-16 h-16 text-emerald-500 mx-auto" />
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Password Updated!</h3>
               <button
                 type="button"
                 onClick={() => handleSwitchMode('login')}
-                className="py-3 px-6 bg-emerald-500 text-slate-950 font-bold rounded-xl text-xs hover:bg-emerald-400 transition-all shadow-lg"
+                className="py-3 px-6 bg-emerald-500 text-slate-950 font-extrabold rounded-xl text-xs hover:bg-emerald-400 transition-all shadow-lg"
               >
                 Sign In Now
               </button>
@@ -532,7 +527,7 @@ export default function AuthForm({ onLoginSuccess, setActiveTab, currentFarmer, 
             <button
               type="button"
               onClick={() => handleSwitchMode('login')}
-              className="w-full py-2.5 text-slate-400 hover:text-white font-medium text-xs transition-colors flex items-center justify-center gap-2 mt-2"
+              className="w-full py-2.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-semibold text-xs transition-colors flex items-center justify-center gap-2 mt-2"
             >
               <ArrowLeft className="w-4 h-4" /> Back to Sign In
             </button>
