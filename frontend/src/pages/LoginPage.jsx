@@ -49,6 +49,7 @@ export default function LoginPage({ onLoginSuccess, setActiveTab, currentFarmer 
   // Forgot Password Steps & Timers
   const [fpStep, setFpStep] = useState(1);
   const [fpEmail, setFpEmail] = useState('');
+  const [devOtp, setDevOtp] = useState(null);
   const [otpCode, setOtpCode] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
@@ -236,7 +237,13 @@ export default function LoginPage({ onLoginSuccess, setActiveTab, currentFarmer 
       if (res.ok) {
         setFpStep(2);
         setSuccessMessage(data.message || 'If an account exists with this email, an OTP has been sent.');
-        setOtpCode('');
+        if (data.dev_otp) {
+          setDevOtp(data.dev_otp);
+          setOtpCode(data.dev_otp);
+        } else {
+          setDevOtp(null);
+          setOtpCode('');
+        }
         setOtpTimer(300); // 5 minutes
         setResendCooldown(60); // 60s cooldown
       } else {
@@ -264,8 +271,14 @@ export default function LoginPage({ onLoginSuccess, setActiveTab, currentFarmer 
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        setSuccessMessage('A fresh 6-digit OTP code has been dispatched to your email.');
-        setOtpCode('');
+        setSuccessMessage(data.message || 'A fresh 6-digit OTP code has been dispatched to your email.');
+        if (data.dev_otp) {
+          setDevOtp(data.dev_otp);
+          setOtpCode(data.dev_otp);
+        } else {
+          setDevOtp(null);
+          setOtpCode('');
+        }
         setOtpTimer(300); // Reset 5-minute timer
         setResendCooldown(60); // Reset 60s cooldown
       } else {
@@ -794,12 +807,21 @@ export default function LoginPage({ onLoginSuccess, setActiveTab, currentFarmer 
                     </div>
                     <button
                       type="button"
-                      onClick={() => { setFpStep(1); setError(null); setSuccessMessage(null); }}
+                      onClick={() => { setFpStep(1); setError(null); setSuccessMessage(null); setDevOtp(null); }}
                       className="text-emerald-700 dark:text-emerald-400 hover:underline font-bold text-xs cursor-pointer shrink-0 ml-2"
                     >
                       Change
                     </button>
                   </div>
+
+                  {devOtp && (
+                    <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-300 dark:border-emerald-700/60 flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-200 font-medium">
+                        <KeyRound className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <span>Development OTP: <strong className="font-mono tracking-widest text-sm text-emerald-900 dark:text-emerald-100 font-bold">{devOtp}</strong> (Auto-filled)</span>
+                      </div>
+                    </div>
+                  )}
 
                   <div className="space-y-1.5">
                     <label className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 block">

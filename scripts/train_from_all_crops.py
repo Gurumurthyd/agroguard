@@ -293,7 +293,7 @@ def verify_benchmark_detections():
         if not p.exists():
             continue
         im = Image.open(p)
-        annotated, dets, lat = ms.predict(im, crop_filter=crop)
+        annotated, dets, lat, meta = ms.predict(im, crop_filter=crop)
         print(f"\nTest Image: {img_path} (Crop filter: {crop})")
         if dets:
             top = dets[0]

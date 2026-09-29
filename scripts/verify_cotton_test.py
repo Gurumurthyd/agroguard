@@ -1,9 +1,14 @@
 import os
-from backend.model_service import AgroGuardModelService
+import sys
+from pathlib import Path
 from PIL import Image
 
+PROJECT_ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(PROJECT_ROOT.resolve()))
+
+from backend.model_service import AgroGuardModelService
 ms = AgroGuardModelService()
-cdir = r'd:\finalproject\agroguard\datasets\all_crops\cotton'
+cdir = PROJECT_ROOT / "datasets" / "all_crops" / "cotton"
 
 print("=" * 70)
 print("VERIFYING LIVE DETECTION ACROSS ALL 10 COTTON PEST CLASSES")
@@ -16,10 +21,13 @@ for folder in sorted(os.listdir(cdir)):
         if imgs:
             sample_img = os.path.join(fp, imgs[0])
             with Image.open(sample_img) as img:
-                annotated, dets, latency = ms.predict(img, crop_filter="Cotton")
-                top = dets[0]
-                label = top["pest_label"]
-                conf = top["confidence"] * 100
-                print(f"Class: {folder:<22} -> Detected: {label:<28} ({conf:.1f}% conf, {latency:.1f}ms)")
+                annotated, dets, latency, meta = ms.predict(img, crop_filter="Cotton")
+                if dets:
+                    top = dets[0]
+                    label = top["pest_label"]
+                    conf = top["confidence"] * 100
+                    print(f"Class: {folder:<22} -> Detected: {label:<28} ({conf:.1f}% conf, {latency:.1f}ms)")
+                else:
+                    print(f"Class: {folder:<22} -> No detections ({meta.get('image_type')})")
 
 print("=" * 70)

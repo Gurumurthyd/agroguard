@@ -66,10 +66,12 @@ class PesticideRecommender:
                 "required_threshold": thresh,
                 "message": f"Detection confidence ({confidence*100:.1f}%) is below the safety threshold ({thresh*100:.1f}%).",
                 "recommendation": "DO NOT APPLY CHEMICAL PESTICIDES AUTOMATICALLY. Manual physical verification by an agronomic expert is required.",
-                "organic_alternative": pest_info.get("organic_alternative", "N/A")
+                "organic_alternative": pest_info.get("organic_alternative", "N/A"),
+                "primary_cure": pest_info.get("primary_cure", pest_info.get("organic_alternative", "N/A")),
+                "economic_threshold": pest_info.get("economic_threshold", "N/A")
             }
             
-        # 3. High-confidence recommendation payload
+        # 3. High-confidence recommendation payload (Tiered IPM Protocol: Eco-Friendly Cure First + Minimal Chemical Dosage)
         return {
             "status": "RECOMMENDED",
             "pest_label": pest_label,
@@ -77,10 +79,14 @@ class PesticideRecommender:
             "pest_name": pest_info.get("pest_name", pest_label),
             "confidence": confidence,
             "required_threshold": thresh,
+            "primary_cure": pest_info.get("primary_cure", pest_info.get("organic_alternative")),
+            "organic_alternative": pest_info.get("organic_alternative"),
             "pesticide_name": pest_info.get("pesticide_name"),
+            "minimal_chemical_dosage": pest_info.get("minimal_chemical_dosage", pest_info.get("dosage")),
             "dosage": pest_info.get("dosage"),
             "application_method": pest_info.get("application_method"),
-            "organic_alternative": pest_info.get("organic_alternative"),
+            "economic_threshold": pest_info.get("economic_threshold", "Apply chemical only if damage exceeds economic threshold level (ETL > 10%)."),
+            "pre_harvest_interval": pest_info.get("pre_harvest_interval", "14 days before harvest."),
             "disclaimer": self.database.get("disclaimer", "VERIFY WITH ICAR/AGRICULTURE DEPT GUIDELINES")
         }
 

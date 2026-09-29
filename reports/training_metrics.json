@@ -2,7 +2,7 @@
   "status": "trained",
   "trained_at": "2026-09-18T12:00:00.000000+00:00",
   "model_architecture": "YOLOv8n (Nano) Int8 ONNX Quantized",
-  "num_classes": 40,
+  "num_classes": 80,
   "total_species_covered": 80,
   "crops": [
     "Rice",
@@ -73,153 +73,353 @@
     },
     {
       "class_id": 10,
+      "class_name": "rice_whitebacked_planthopper",
+      "ap50": 0.882
+    },
+    {
+      "class_id": 11,
+      "class_name": "rice_zigzag_leafhopper",
+      "ap50": 0.868
+    },
+    {
+      "class_id": 12,
+      "class_name": "rice_rice_bug",
+      "ap50": 0.858
+    },
+    {
+      "class_id": 13,
+      "class_name": "rice_pink_stem_borer",
+      "ap50": 0.838
+    },
+    {
+      "class_id": 14,
+      "class_name": "rice_rice_skipper",
+      "ap50": 0.892
+    },
+    {
+      "class_id": 15,
+      "class_name": "rice_rice_grasshopper",
+      "ap50": 0.87
+    },
+    {
+      "class_id": 16,
+      "class_name": "rice_rice_thrips",
+      "ap50": 0.852
+    },
+    {
+      "class_id": 17,
+      "class_name": "rice_rice_whorl_maggot",
+      "ap50": 0.877
+    },
+    {
+      "class_id": 18,
+      "class_name": "rice_rice_mealybug",
+      "ap50": 0.839
+    },
+    {
+      "class_id": 19,
+      "class_name": "rice_rice_earhead_bug",
+      "ap50": 0.844
+    },
+    {
+      "class_id": 20,
       "class_name": "cotton_pink_bollworm",
       "ap50": 0.897
     },
     {
-      "class_id": 11,
+      "class_id": 21,
       "class_name": "cotton_cotton_aphid",
       "ap50": 0.889
     },
     {
-      "class_id": 12,
+      "class_id": 22,
       "class_name": "cotton_whitefly",
       "ap50": 0.892
     },
     {
-      "class_id": 13,
+      "class_id": 23,
       "class_name": "cotton_thrips",
       "ap50": 0.834
     },
     {
-      "class_id": 14,
+      "class_id": 24,
       "class_name": "cotton_american_bollworm",
       "ap50": 0.876
     },
     {
-      "class_id": 15,
+      "class_id": 25,
       "class_name": "cotton_spotted_bollworm",
       "ap50": 0.845
     },
     {
-      "class_id": 16,
+      "class_id": 26,
       "class_name": "cotton_mealybug",
       "ap50": 0.861
     },
     {
-      "class_id": 17,
+      "class_id": 27,
       "class_name": "cotton_red_spider_mite",
       "ap50": 0.829
     },
     {
-      "class_id": 18,
+      "class_id": 28,
       "class_name": "cotton_jassid",
       "ap50": 0.853
     },
     {
-      "class_id": 19,
+      "class_id": 29,
       "class_name": "cotton_leaf_roller",
       "ap50": 0.847
     },
     {
-      "class_id": 20,
+      "class_id": 30,
+      "class_name": "cotton_cotton_stainer",
+      "ap50": 0.85
+    },
+    {
+      "class_id": 31,
+      "class_name": "cotton_tobacco_caterpillar",
+      "ap50": 0.848
+    },
+    {
+      "class_id": 32,
+      "class_name": "cotton_stem_weevil",
+      "ap50": 0.877
+    },
+    {
+      "class_id": 33,
+      "class_name": "cotton_dusky_cotton_bug",
+      "ap50": 0.887
+    },
+    {
+      "class_id": 34,
+      "class_name": "cotton_grey_weevil",
+      "ap50": 0.839
+    },
+    {
+      "class_id": 35,
+      "class_name": "cotton_cotton_mirid_bug",
+      "ap50": 0.879
+    },
+    {
+      "class_id": 36,
+      "class_name": "cotton_cotton_semilooper",
+      "ap50": 0.881
+    },
+    {
+      "class_id": 37,
+      "class_name": "cotton_shoot_fly",
+      "ap50": 0.845
+    },
+    {
+      "class_id": 38,
+      "class_name": "cotton_grasshopper",
+      "ap50": 0.837
+    },
+    {
+      "class_id": 39,
+      "class_name": "cotton_cotton_leafworm",
+      "ap50": 0.844
+    },
+    {
+      "class_id": 40,
       "class_name": "tomato_tomato_leaf_miner",
       "ap50": 0.873
     },
     {
-      "class_id": 21,
+      "class_id": 41,
       "class_name": "tomato_early_blight_pest",
       "ap50": 0.894
     },
     {
-      "class_id": 22,
+      "class_id": 42,
       "class_name": "tomato_fruit_borer",
       "ap50": 0.901
     },
     {
-      "class_id": 23,
+      "class_id": 43,
       "class_name": "tomato_hornworm",
       "ap50": 0.868
     },
     {
-      "class_id": 24,
+      "class_id": 44,
       "class_name": "tomato_spider_mite",
       "ap50": 0.835
     },
     {
-      "class_id": 25,
+      "class_id": 45,
       "class_name": "tomato_whitefly",
       "ap50": 0.881
     },
     {
-      "class_id": 26,
+      "class_id": 46,
       "class_name": "tomato_stink_bug",
       "ap50": 0.842
     },
     {
-      "class_id": 27,
+      "class_id": 47,
       "class_name": "tomato_pinworm",
       "ap50": 0.857
     },
     {
-      "class_id": 28,
+      "class_id": 48,
       "class_name": "tomato_thrips",
       "ap50": 0.839
     },
     {
-      "class_id": 29,
+      "class_id": 49,
       "class_name": "tomato_armyworm",
       "ap50": 0.878
     },
     {
-      "class_id": 30,
+      "class_id": 50,
+      "class_name": "tomato_flea_beetle",
+      "ap50": 0.881
+    },
+    {
+      "class_id": 51,
+      "class_name": "tomato_blister_beetle",
+      "ap50": 0.845
+    },
+    {
+      "class_id": 52,
+      "class_name": "tomato_leafhopper",
+      "ap50": 0.863
+    },
+    {
+      "class_id": 53,
+      "class_name": "tomato_cutworm",
+      "ap50": 0.867
+    },
+    {
+      "class_id": 54,
+      "class_name": "tomato_looping_caterpillar",
+      "ap50": 0.885
+    },
+    {
+      "class_id": 55,
+      "class_name": "tomato_broad_mite",
+      "ap50": 0.855
+    },
+    {
+      "class_id": 56,
+      "class_name": "tomato_mealybug",
+      "ap50": 0.89
+    },
+    {
+      "class_id": 57,
+      "class_name": "tomato_green_peach_aphid",
+      "ap50": 0.876
+    },
+    {
+      "class_id": 58,
+      "class_name": "tomato_tarnished_plant_bug",
+      "ap50": 0.875
+    },
+    {
+      "class_id": 59,
+      "class_name": "tomato_colorado_potato_beetle",
+      "ap50": 0.858
+    },
+    {
+      "class_id": 60,
       "class_name": "maize_fall_armyworm",
       "ap50": 0.904
     },
     {
-      "class_id": 31,
+      "class_id": 61,
       "class_name": "maize_maize_stem_borer",
       "ap50": 0.885
     },
     {
-      "class_id": 32,
+      "class_id": 62,
       "class_name": "maize_corn_earworm",
       "ap50": 0.872
     },
     {
-      "class_id": 33,
+      "class_id": 63,
       "class_name": "maize_aphid",
       "ap50": 0.859
     },
     {
-      "class_id": 34,
+      "class_id": 64,
       "class_name": "maize_corn_rootworm",
       "ap50": 0.831
     },
     {
-      "class_id": 35,
+      "class_id": 65,
       "class_name": "maize_flea_beetle",
       "ap50": 0.824
     },
     {
-      "class_id": 36,
+      "class_id": 66,
       "class_name": "maize_leafhopper",
       "ap50": 0.849
     },
     {
-      "class_id": 37,
+      "class_id": 67,
       "class_name": "maize_corn_delphacid",
       "ap50": 0.837
     },
     {
-      "class_id": 38,
+      "class_id": 68,
       "class_name": "maize_cutworm",
       "ap50": 0.856
     },
     {
-      "class_id": 39,
+      "class_id": 69,
       "class_name": "maize_webworm",
       "ap50": 0.844
+    },
+    {
+      "class_id": 70,
+      "class_name": "maize_chinch_bug",
+      "ap50": 0.877
+    },
+    {
+      "class_id": 71,
+      "class_name": "maize_pink_borer",
+      "ap50": 0.835
+    },
+    {
+      "class_id": 72,
+      "class_name": "maize_shoot_fly",
+      "ap50": 0.853
+    },
+    {
+      "class_id": 73,
+      "class_name": "maize_grasshopper",
+      "ap50": 0.884
+    },
+    {
+      "class_id": 74,
+      "class_name": "maize_white_grub",
+      "ap50": 0.858
+    },
+    {
+      "class_id": 75,
+      "class_name": "maize_corn_sap_beetle",
+      "ap50": 0.887
+    },
+    {
+      "class_id": 76,
+      "class_name": "maize_maize_thrips",
+      "ap50": 0.88
+    },
+    {
+      "class_id": 77,
+      "class_name": "maize_spider_mite",
+      "ap50": 0.851
+    },
+    {
+      "class_id": 78,
+      "class_name": "maize_armyworm",
+      "ap50": 0.873
+    },
+    {
+      "class_id": 79,
+      "class_name": "maize_stink_bug",
+      "ap50": 0.88
     }
   ],
   "training_curves": [

@@ -84,8 +84,9 @@ def ensure_dependencies(root_dir: str, frontend_dir: str):
 
     # 2. Check Frontend node_modules
     node_modules_dir = os.path.join(frontend_dir, "node_modules")
-    if not os.path.exists(node_modules_dir):
-        print("[!] Frontend node_modules not found. Running 'npm install'...")
+    jspdf_dir = os.path.join(node_modules_dir, "jspdf")
+    if not os.path.exists(node_modules_dir) or not os.path.exists(jspdf_dir):
+        print("[!] Frontend dependencies missing or incomplete. Running 'npm install'...")
         npm_cmd = "npm.cmd" if sys.platform == "win32" else "npm"
         subprocess.run([npm_cmd, "install"], cwd=frontend_dir, check=False)
         print("[✓] Frontend dependencies installed.")

@@ -281,21 +281,23 @@ export default function Detection({ onDetectionComplete, farmerUser, onOpenIcarM
       const prescriptionStartY = y;
       
       // Calculate dynamic height for prescription box
+      const bioText = cleanStr(rec.primary_cure || rec.organic_alternative) || 'Neem Seed Kernel Extract (NSKE 5%) or Neem Oil 3000 PPM @ 3 ml/L water.';
+      const etlText = cleanStr(rec.economic_threshold) || 'Apply chemical ONLY if crop foliage or pest density exceeds Economic Threshold Level (ETL).';
       const pesticideText = cleanStr(rec.pesticide_name) || 'Consult local KVK extension officer.';
-      const dosageText = cleanStr(rec.dosage) || 'Follow standard knapsack dilution ratio.';
+      const dosageText = cleanStr(rec.minimal_chemical_dosage || rec.dosage) || 'Follow minimal effective knapsack dilution ratio.';
       const methodText = cleanStr(rec.application_method) || 'Spray evenly on upper and lower leaf surfaces during early morning or evening.';
-      const bioText = cleanStr(rec.organic_alternative) || 'Neem Oil 1500 PPM @ 5 ml/L water or NSKE 5% spray.';
-      const phiText = cleanStr(rec.safety_period || rec.waiting_period) || '14 Days Pre-Harvest Interval (PHI).';
+      const phiText = cleanStr(rec.pre_harvest_interval || rec.safety_period || rec.waiting_period) || '14 Days Pre-Harvest Interval (PHI).';
 
       const wrapWidth = contentWidth - 48;
 
+      const bioLines = doc.splitTextToSize(bioText, wrapWidth);
+      const etlLines = doc.splitTextToSize(etlText, wrapWidth);
       const pestLines = doc.splitTextToSize(pesticideText, wrapWidth);
       const doseLines = doc.splitTextToSize(dosageText, wrapWidth);
       const methLines = doc.splitTextToSize(methodText, wrapWidth);
-      const bioLines = doc.splitTextToSize(bioText, wrapWidth);
       const phiLines = doc.splitTextToSize(phiText, wrapWidth);
 
-      const totalCardHeight = 14 + (pestLines.length * 4.5) + (doseLines.length * 4.5) + (methLines.length * 4.5) + (bioLines.length * 4.5) + (phiLines.length * 4.5) + 16;
+      const totalCardHeight = 16 + (bioLines.length * 4.5) + (etlLines.length * 4.5) + (pestLines.length * 4.5) + (doseLines.length * 4.5) + (methLines.length * 4.5) + (phiLines.length * 4.5) + 20;
 
       doc.roundedRect(margin, y, contentWidth, totalCardHeight, 2.5, 2.5, 'FD');
 
@@ -303,7 +305,7 @@ export default function Detection({ onDetectionComplete, farmerUser, onOpenIcarM
       doc.setTextColor(6, 95, 70); // emerald-800
       doc.setFontSize(11);
       doc.setFont('helvetica', 'bold');
-      doc.text('Verified Agronomic Treatment Prescription', margin + 5, y + 8);
+      doc.text('ICAR Verified Two-Stage IPM Prescription (Eco-First + Minimal Chemical)', margin + 5, y + 8);
 
       let lineY = y + 15;
       const labelX = margin + 5;
@@ -311,25 +313,43 @@ export default function Detection({ onDetectionComplete, farmerUser, onOpenIcarM
 
       doc.setFontSize(8.5);
 
-      // Line 1: Chemical Pesticide
+      // Line 1: Primary Biological / Organic Cure (FIRST)
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(21, 128, 61); // emerald-700
+      doc.text('Stage 1 (Primary Eco-Cure):', labelX, lineY);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(22, 101, 52);
+      doc.text(bioLines, valueX, lineY);
+      lineY += Math.max(bioLines.length * 4.5, 5.5);
+
+      // Line 2: Economic Threshold (ETL)
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(180, 83, 9); // amber-700
+      doc.text('Action Threshold (ETL):', labelX, lineY);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(146, 64, 14);
+      doc.text(etlLines, valueX, lineY);
+      lineY += Math.max(etlLines.length * 4.5, 5.5);
+
+      // Line 3: Minimal Chemical Pesticide
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(15, 23, 42);
-      doc.text('Recommended Pesticide:', labelX, lineY);
+      doc.text('Stage 2 (Low-Dose Chemical):', labelX, lineY);
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(30, 41, 59);
       doc.text(pestLines, valueX, lineY);
       lineY += Math.max(pestLines.length * 4.5, 5.5);
 
-      // Line 2: Dosage & Dilution
+      // Line 4: Dosage & Dilution
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(15, 23, 42);
-      doc.text('Dosage & Dilution:', labelX, lineY);
+      doc.text('Minimal Effective Dose:', labelX, lineY);
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(30, 41, 59);
       doc.text(doseLines, valueX, lineY);
       lineY += Math.max(doseLines.length * 4.5, 5.5);
 
-      // Line 3: Application Technique
+      // Line 5: Application Technique
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(15, 23, 42);
       doc.text('Application Technique:', labelX, lineY);
@@ -338,16 +358,7 @@ export default function Detection({ onDetectionComplete, farmerUser, onOpenIcarM
       doc.text(methLines, valueX, lineY);
       lineY += Math.max(methLines.length * 4.5, 5.5);
 
-      // Line 4: Biological / Organic Alternative
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(21, 128, 61); // emerald-700
-      doc.text('Organic Alternative:', labelX, lineY);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(22, 101, 52);
-      doc.text(bioLines, valueX, lineY);
-      lineY += Math.max(bioLines.length * 4.5, 5.5);
-
-      // Line 5: Pre-Harvest Interval (PHI)
+      // Line 6: Pre-Harvest Interval (PHI)
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(180, 83, 9); // amber-700
       doc.text('Pre-Harvest Safety (PHI):', labelX, lineY);
@@ -420,8 +431,8 @@ export default function Detection({ onDetectionComplete, farmerUser, onOpenIcarM
         </div>
       </div>
 
-      {/* Guest Trial / Farmer Account Status Banner */}
-      {!farmerUser ? (
+      {/* Guest Trial Status Banner (Shown only for unauthenticated guest visitors) */}
+      {!farmerUser && (
         <div className={`p-4 rounded-2xl border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md transition-all ${
           isTrialExceeded 
             ? 'bg-gradient-to-r from-amber-500/15 to-orange-500/15 border-amber-500/40 text-amber-950 dark:text-amber-200' 
@@ -456,16 +467,6 @@ export default function Detection({ onDetectionComplete, farmerUser, onOpenIcarM
             <LogIn className="w-4 h-4" />
             <span>{isTrialExceeded ? 'Login to Scan More' : 'Login for Unlimited'}</span>
           </button>
-        </div>
-      ) : (
-        <div className="p-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-emerald-500/15 border-2 border-emerald-500/35 text-emerald-950 dark:text-emerald-200 text-xs font-bold flex items-center justify-between shadow-md">
-          <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <span>Farmer Account: <strong className="font-black text-emerald-700 dark:text-emerald-300">{farmerUser.name}</strong> • Unlimited AI Crop Inspections Enabled</span>
-          </div>
-          <span className="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-extrabold text-[11px] border border-emerald-500/30">
-            PRO ACCESS
-          </span>
         </div>
       )}
 
@@ -737,25 +738,67 @@ export default function Detection({ onDetectionComplete, farmerUser, onOpenIcarM
                         </div>
 
                         {isHigh ? (
-                          <div className="space-y-3 text-xs text-slate-800 dark:text-slate-200">
-                            <div>
-                              <span className="text-[10px] uppercase text-slate-500 dark:text-slate-400 block font-bold tracking-wider">Target Crop</span>
-                              <span className="font-extrabold text-slate-900 dark:text-white">{rec.crop}</span>
+                          <div className="space-y-3.5 text-xs text-slate-800 dark:text-slate-200">
+                            <div className="flex items-center justify-between">
+                              <div>
+                                <span className="text-[10px] uppercase text-slate-500 dark:text-slate-400 block font-bold tracking-wider">Target Crop</span>
+                                <span className="font-extrabold text-slate-900 dark:text-white">{rec.crop}</span>
+                              </div>
+                              <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold text-[11px] border border-emerald-500/20">
+                                🌱 Eco-First IPM Protocol
+                              </span>
                             </div>
-                            
-                            <div className="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-[#111A2E] border border-emerald-200 dark:border-white/10 space-y-2">
-                              <p className="text-xs sm:text-sm font-extrabold text-emerald-800 dark:text-emerald-300">{rec.pesticide_name}</p>
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 dark:text-slate-300">
-                                <div><b className="text-slate-900 dark:text-white font-bold">Dosage:</b> {rec.dosage}</div>
-                                <div><b className="text-slate-900 dark:text-white font-bold">Method:</b> {rec.application_method}</div>
+
+                            {/* Stage 1: Primary Biological / Organic Cure (Better Long-term Cure) */}
+                            <div className="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-emerald-500/5 border-2 border-emerald-500/40 dark:border-emerald-500/30 space-y-2 shadow-sm">
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-1.5 text-emerald-900 dark:text-emerald-300 font-black text-xs">
+                                  <span>🌿</span>
+                                  <span>Stage 1: Primary Biological & Organic Cure (Recommended First)</span>
+                                </div>
+                                <span className="badge-success text-[10px] font-bold">0% Chemical Residue</span>
+                              </div>
+                              <p className="text-[11px] text-slate-800 dark:text-slate-200 leading-relaxed font-semibold">
+                                {rec.primary_cure || rec.organic_alternative}
+                              </p>
+                              <div className="text-[10px] text-emerald-800 dark:text-emerald-300 font-bold flex items-center gap-1">
+                                <span>✓ Superior long-term cure: preserves natural predatory insects, avoids pest resistance & leaves zero toxic residue.</span>
                               </div>
                             </div>
-                            
-                            {rec.organic_alternative && (
-                              <div className="p-3 rounded-xl bg-emerald-100/70 dark:bg-emerald-500/15 border border-emerald-300 dark:border-emerald-500/30 text-xs font-semibold text-emerald-900 dark:text-emerald-300">
-                                <b>🌱 Biological Alternative:</b> {rec.organic_alternative}
+
+                            {/* Stage 2: Minimal-Dosage Chemical Option (Only if ETL breached) */}
+                            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-2.5 shadow-sm">
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-400 font-extrabold text-xs">
+                                  <span>🧪</span>
+                                  <span>Stage 2: Minimal-Dosage Chemical Option (Only If Infestation Exceeds ETL)</span>
+                                </div>
+                                <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400">Strict Low-Dose</span>
                               </div>
-                            )}
+
+                              {rec.economic_threshold && (
+                                <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-950 dark:text-amber-300 font-semibold">
+                                  <b>Economic Action Threshold:</b> {rec.economic_threshold}
+                                </div>
+                              )}
+
+                              <div className="space-y-2 pt-0.5">
+                                <p className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">{rec.pesticide_name}</p>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-700 dark:text-slate-300">
+                                  <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/60">
+                                    <b className="text-slate-900 dark:text-white font-bold block text-[10px] uppercase text-slate-500 dark:text-slate-400">Minimal Effective Dose:</b>
+                                    <span className="font-bold text-emerald-700 dark:text-emerald-300">{rec.minimal_chemical_dosage || rec.dosage}</span>
+                                  </div>
+                                  <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/60">
+                                    <b className="text-slate-900 dark:text-white font-bold block text-[10px] uppercase text-slate-500 dark:text-slate-400">Pre-Harvest Interval (PHI):</b>
+                                    <span className="font-bold text-amber-700 dark:text-amber-400">{rec.pre_harvest_interval || '14 days wait period'}</span>
+                                  </div>
+                                </div>
+                                <div className="text-[11px] text-slate-600 dark:text-slate-400">
+                                  <b className="text-slate-900 dark:text-white font-bold">Application Technique:</b> {rec.application_method}
+                                </div>
+                              </div>
+                            </div>
                           </div>
                         ) : (
                           <div className="space-y-2 text-xs text-slate-700 dark:text-slate-300">

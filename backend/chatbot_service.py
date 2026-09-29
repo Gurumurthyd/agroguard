@@ -99,7 +99,7 @@ class AgronomicChatbotService:
             "politely state that you only answer crop and farming questions.\n"
             "2. ANSWER ONLY THE PARTICULAR QUESTION ASKED. Do NOT provide unasked info or other crops.\n"
             "3. Keep the answer SHORT, SIMPLE, and DIRECT so ordinary farmers understand immediately.\n"
-            "4. For spray recommendations, give the exact medicine name and dosage per Liter and per 15L spray pump.\n"
+            "4. For pest management, always recommend the safer biological/organic cure first (e.g. Neem NSKE 5%, Trichogramma, biopesticides) as the primary better cure, followed by the calibrated minimal chemical dosage (with exact per Liter and 15L knapsack pump ratio) only if economic threshold is exceeded.\n"
             "5. If asked 'how to', provide 2-3 simple numbered steps."
         )
         return f"{system_prompt}\n{context_str}\n\nUser Question: {user_message}"

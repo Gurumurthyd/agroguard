@@ -69,10 +69,10 @@ export default function IcarVerificationModal({ isOpen, onClose, onNavigateToDet
                 </div>
                 <div className="space-y-1">
                   <h4 className="font-extrabold text-slate-900 dark:text-white text-xs sm:text-sm">
-                    1. Precise Active Chemical Formulations & Dosage Ratios
+                    1. Calibrated Minimal Effective Chemical Dosages & Pump Ratios
                   </h4>
                   <p className="text-slate-600 dark:text-slate-300 text-xs">
-                    Recommends exact active ingredients (EC, WP, SP, WG, SC formulations) with precise per-liter dilution guidance (e.g., 1.5 ml/L or 2g/L water) to prevent crop phytotoxicity and chemical resistance.
+                    Recommends the lowest effective dosage rates (0.2–0.5 ml/L or g/L) with exact 15-liter knapsack pump dilution guidance. Enforces strict Economic Threshold Levels (ETL) so chemical spraying is used only as an emergency backup.
                   </p>
                 </div>
               </div>
@@ -84,10 +84,10 @@ export default function IcarVerificationModal({ isOpen, onClose, onNavigateToDet
                 </div>
                 <div className="space-y-1">
                   <h4 className="font-extrabold text-slate-900 dark:text-white text-xs sm:text-sm">
-                    2. Mandatory Biological & Organic Alternatives (IPM)
+                    2. Stage 1 Eco-First Biological Cures (Better & Sustainable Cure)
                   </h4>
                   <p className="text-slate-600 dark:text-slate-300 text-xs">
-                    In compliance with Integrated Pest Management (IPM), chemical sprays are complemented with biological remedies like Neem Seed Kernel Extract (NSKE 5%), <em>Trichogramma</em> parasitoids, pheromone lures, and Push-Pull intercropping.
+                    In compliance with modern Integrated Pest Management (IPM), biological remedies (Neem NSKE 5%, <em>Trichogramma</em> parasitoids, <em>Beauveria bassiana</em>, pheromone traps, push-pull intercropping) are recommended as the primary cure to prevent pest resurgence and ensure zero chemical residue.
                   </p>
                 </div>
               </div>

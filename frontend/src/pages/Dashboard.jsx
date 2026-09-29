@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { 
-  Sprout, ShieldCheck, Zap, Layers, ArrowRight, Activity, Cpu, CheckCircle2, 
+  Sprout, ShieldCheck, Zap, Layers, ArrowRight, Activity, Cpu, 
   Sun, CloudRain, AlertTriangle, UserCheck, Search, FileText, Droplets, Wind,
   TrendingUp, BarChart2, ShieldAlert, PhoneCall, Calendar, CheckSquare,
   Thermometer, Compass, Sparkles, BookOpen, Clock, FileDown
@@ -60,10 +60,10 @@ export default function Dashboard({ setActiveTab, farmerUser, onOpenAuthModal })
     : allLaunchpadCrops;
 
   const cropData = [
-    { name: 'Rice', value: 3, color: '#10B981', label: '3 Classes' },
-    { name: 'Cotton', value: 3, color: '#06B6D4', label: '3 Classes' },
-    { name: 'Tomato', value: 3, color: '#F59E0B', label: '3 Classes' },
-    { name: 'Maize', value: 3, color: '#8B5CF6', label: '3 Classes' },
+    { name: 'Rice', value: 20, color: '#10B981', label: '20 Classes' },
+    { name: 'Cotton', value: 20, color: '#06B6D4', label: '20 Classes' },
+    { name: 'Tomato', value: 20, color: '#F59E0B', label: '20 Classes' },
+    { name: 'Maize', value: 20, color: '#8B5CF6', label: '20 Classes' },
   ];
 
   const locationName = farmerUser?.location || 'Mandya, Karnataka';
@@ -551,16 +551,20 @@ export default function Dashboard({ setActiveTab, farmerUser, onOpenAuthModal })
       {/* ========================================================================= */}
       {/* 7. MODEL METRICS & CLASS DISTRIBUTION */}
       {/* ========================================================================= */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        {/* Crop Distribution Donut */}
-        <div className="lg:col-span-1 glass-card p-6 flex flex-col justify-between space-y-4 bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm">
+      <div className="glass-card p-6 space-y-4 bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 gap-2">
           <div>
             <h3 className="text-sm font-extrabold text-slate-900 dark:text-white mb-0.5">Crop Class Distribution</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">80 Pest Classes Balanced Across 4 Staple Crops</p>
           </div>
+          <div className="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+            <span>Model Engine: <b className="text-slate-800 dark:text-slate-200">YOLOv8 INT8 ONNX</b></span>
+            <span className="badge-success text-[10px]">mAP@50: 84.8%</span>
+          </div>
+        </div>
 
-          <div className="h-56 my-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div className="h-56">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -593,59 +597,16 @@ export default function Dashboard({ setActiveTab, farmerUser, onOpenAuthModal })
             </ResponsiveContainer>
           </div>
 
-          <div className="text-center text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-3 flex items-center justify-between">
-            <span>Model Engine: <b>YOLOv8 INT8 ONNX</b></span>
-            <span className="badge-success text-[10px]">mAP@50: 84.8%</span>
-          </div>
-        </div>
-
-        {/* Core Agronomic Guardrails */}
-        <div className="lg:col-span-2 glass-card p-6 space-y-4 flex flex-col justify-between bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm">
-          <div>
-            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white mb-0.5">Core Agronomic AI Guardrails</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Engineered strictly with ICAR chemical pesticide verification protocols</p>
-          </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-1.5 shadow-sm">
-              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold text-xs">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>NMS Bounding Box Precision</span>
+            {cropData.map((crop) => (
+              <div key={crop.name} className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 flex items-center gap-3 shadow-sm">
+                <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: crop.color }} />
+                <div>
+                  <div className="font-bold text-xs text-slate-900 dark:text-white">{crop.name}</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{crop.label}</div>
+                </div>
               </div>
-              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                Non-Maximum Suppression (IoU &gt; 0.35) eliminates duplicate overlapping boxes, ensuring clear localization of pest lesions.
-              </p>
-            </div>
-
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-1.5 shadow-sm">
-              <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400 font-bold text-xs">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>ICAR Verified Dosage Advice</span>
-              </div>
-              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                Recommends verified spray chemicals with exact dilution ratios (ml/g per liter) and mandatory safety disclaimer.
-              </p>
-            </div>
-
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-1.5 shadow-sm">
-              <div className="flex items-center gap-2 text-cyan-700 dark:text-cyan-400 font-bold text-xs">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Biological & Organic Options</span>
-              </div>
-              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                Includes eco-friendly treatments like Neem oil (NSKE 5%), pheromone lures, and predator releases alongside chemicals.
-              </p>
-            </div>
-
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-1.5 shadow-sm">
-              <div className="flex items-center gap-2 text-purple-700 dark:text-purple-400 font-bold text-xs">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>MongoDB Atlas Scan History</span>
-              </div>
-              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                Every field inspection is logged to MongoDB Atlas with farmer ID, pest label, confidence score, and timestamp.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </div>

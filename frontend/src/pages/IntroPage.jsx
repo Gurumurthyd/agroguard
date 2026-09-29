@@ -8,70 +8,36 @@ import {
 } from 'lucide-react';
 
 export default function IntroPage({ setActiveTab, farmerUser }) {
-  // Interactive Crop Simulator State
-  const [selectedCropIndex, setSelectedCropIndex] = useState(0);
-  const [isScanView, setIsScanView] = useState(true);
-
-  const samplePests = [
+  const sampleCrops = [
     {
       crop: 'Cotton',
       icon: '☁️',
-      pestName: 'Aphid / Pink Bollworm',
-      scientificName: 'Aphis gossypiella',
-      confidence: 92.4,
-      tag: 'Aphid 92%',
-      severity: 'Critical (Foliage Curling & Boll Bore)',
-      symptoms: 'Curling leaves, honeydew secretion with black sooty mold, and boreholes in developing bolls.',
-      chemical: 'Chlorantraniliprole 18.5% SC @ 0.3 ml/L water or Imidacloprid 17.8% SL @ 0.3 ml/L',
-      organic: 'Install 5 Gossyplure pheromone traps/acre + spray Neem Oil 1500 PPM (5 ml/L)',
-      safetyPeriod: '14 Days Pre-Harvest Interval (PHI)',
-      badgeColor: 'bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-500/30'
+      speciesCount: '20 ICAR Pest Classes',
+      keyPests: 'Pink Bollworm, Cotton Aphid, Whitefly, Thrips, Spotted Bollworm, Jassid, Leaf Roller',
+      filter: 'Cotton'
     },
     {
       crop: 'Rice (Paddy)',
       icon: '🌾',
-      pestName: 'Brown Planthopper (BPH)',
-      scientificName: 'Nilaparvata lugens',
-      confidence: 96.4,
-      tag: 'BPH 96%',
-      severity: 'Severe (Hopper Burn Risk)',
-      symptoms: 'Yellowing of leaves drying into typical circular brown patches at plant base tillers.',
-      chemical: 'Triflumezopyrim 10% SC @ 0.5 ml/L water or Dinotefuran 20% SG @ 0.4 g/L',
-      organic: 'Neem Seed Kernel Extract (NSKE 5%) or release of Mirid bugs (Cyrtorhinus lividipennis)',
-      safetyPeriod: '19 Days Pre-Harvest Interval (PHI)',
-      badgeColor: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30'
+      speciesCount: '20 ICAR Pest Classes',
+      keyPests: 'Brown Planthopper, Leaf Folder, Stem Borer, Hispa, Gall Midge, Green Leafhopper',
+      filter: 'Rice'
     },
     {
       crop: 'Tomato',
       icon: '🍅',
-      pestName: 'Serpentine Leafminer',
-      scientificName: 'Tuta absoluta',
-      confidence: 95.2,
-      tag: 'Leafminer 95%',
-      severity: 'Moderate (Mesophyll Tunneling)',
-      symptoms: 'Winding serpentine white mines on foliage reducing photosynthetic efficiency.',
-      chemical: 'Abamectin 1.9% EC @ 0.5 ml/L water or Cyantraniliprole 10.26% OD @ 1.2 ml/L',
-      organic: 'Neem Oil 1500 PPM @ 5 ml/L water + yellow sticky cards (10 per acre)',
-      safetyPeriod: '3 Days Pre-Harvest Interval (PHI)',
-      badgeColor: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/30'
+      speciesCount: '20 ICAR Pest Classes',
+      keyPests: 'Serpentine Leafminer, Fruit Borer, Early Blight, Pinworm, Spider Mite, Hornworm',
+      filter: 'Tomato'
     },
     {
       crop: 'Maize (Corn)',
       icon: '🌽',
-      pestName: 'Fall Armyworm (FAW)',
-      scientificName: 'Spodoptera frugiperda',
-      confidence: 94.7,
-      tag: 'Armyworm 95%',
-      severity: 'High (Whorl Leaf Ingestion)',
-      symptoms: 'Pin-hole perforations on leaves expanding into extensive skeletonized feeding with saw-dust frass.',
-      chemical: 'Spinetoram 11.7% SC @ 0.5 ml/L water or Chlorantraniliprole 18.5% SC @ 0.4 ml/L',
-      organic: 'Bacillus thuringiensis (Bt) kurstaki formulation @ 2 g/L or Metarhizium rileyi spray',
-      safetyPeriod: '14 Days Pre-Harvest Interval (PHI)',
-      badgeColor: 'bg-purple-500/15 text-purple-800 dark:text-purple-300 border-purple-500/30'
+      speciesCount: '20 ICAR Pest Classes',
+      keyPests: 'Fall Armyworm, Stem Borer, Corn Earworm, Cutworm, Flea Beetle, Webworm',
+      filter: 'Maize'
     }
   ];
-
-  const currentPest = samplePests[selectedCropIndex];
 
   const scrollToFeatures = () => {
     const el = document.getElementById('features-section');
@@ -80,8 +46,8 @@ export default function IntroPage({ setActiveTab, farmerUser }) {
     }
   };
 
-  const scrollToHowItWorks = () => {
-    const el = document.getElementById('how-it-works');
+  const scrollToContact = () => {
+    const el = document.getElementById('contact-section');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -168,7 +134,7 @@ export default function IntroPage({ setActiveTab, farmerUser }) {
             </button>
 
             <button
-              onClick={scrollToHowItWorks}
+              onClick={scrollToFeatures}
               className="py-3.5 px-8 text-sm sm:text-base font-extrabold text-white bg-black/60 hover:bg-emerald-500/20 border-2 border-emerald-400 rounded-xl shadow-2xl backdrop-blur-md hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center gap-2"
             >
               <span>Learn More</span>
@@ -182,7 +148,7 @@ export default function IntroPage({ setActiveTab, farmerUser }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 pt-6">
 
       {/* ========================================================================= */}
-      {/* 2. INTERACTIVE CROP & PEST SIMULATOR (USEFUL INFORMATION) */}
+      {/* 2. DIAGNOSTIC KNOWLEDGE BASE */}
       {/* ========================================================================= */}
       <section id="features-section" className="glass-card p-6 sm:p-8 bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-emerald-500/20 shadow-xl rounded-3xl space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
@@ -194,14 +160,14 @@ export default function IntroPage({ setActiveTab, farmerUser }) {
               80 Pest Species Across 4 Primary Indian Staples
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">
-              Select a crop below to review automated pest recognition and verified ICAR agricultural remediation.
+              Comprehensive ICAR-standard pest identification database covering Rice, Cotton, Tomato, and Maize crops.
             </p>
           </div>
 
           <div className="flex items-center gap-2 self-start md:self-auto">
             <button
               onClick={() => setActiveTab('detection')}
-              className="btn-primary py-2 px-4 text-xs font-bold cursor-pointer"
+              className="btn-primary py-2.5 px-4 text-xs font-bold cursor-pointer flex items-center gap-2"
             >
               <Search className="w-3.5 h-3.5" />
               <span>Launch Live Scanner</span>
@@ -209,164 +175,38 @@ export default function IntroPage({ setActiveTab, farmerUser }) {
           </div>
         </div>
 
-        {/* Crop Selector Tabs */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {samplePests.map((item, idx) => (
-            <button
+        {/* 4 Crop Knowledge Base Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {sampleCrops.map((item, idx) => (
+            <div
               key={idx}
-              onClick={() => setSelectedCropIndex(idx)}
-              className={`p-3.5 rounded-2xl text-left border transition-all cursor-pointer ${
-                selectedCropIndex === idx
-                  ? 'bg-emerald-500/10 dark:bg-emerald-500/20 border-emerald-500 text-emerald-800 dark:text-white shadow-md'
-                  : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:border-emerald-500/40'
-              }`}
+              className="p-5 rounded-2xl border bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/60 flex flex-col justify-between space-y-4 hover:border-emerald-500/50 transition-all hover:shadow-lg group"
             >
-              <div className="text-2xl mb-1">{item.icon}</div>
-              <div className="text-xs font-extrabold leading-tight">{item.crop}</div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">{item.pestName}</div>
-            </button>
+              <div className="space-y-2">
+                <div className="text-3xl mb-1">{item.icon}</div>
+                <div className="text-base font-extrabold text-slate-900 dark:text-white">{item.crop}</div>
+                <span className="inline-block text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-800">
+                  {item.speciesCount}
+                </span>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                  <strong className="text-slate-800 dark:text-slate-200 font-semibold">Key Pests:</strong> {item.keyPests}
+                </p>
+              </div>
+
+              <button
+                onClick={() => setActiveTab('detection')}
+                className="w-full py-2 px-3 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600"
+              >
+                <span>Scan {item.crop.split(' ')[0]}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           ))}
         </div>
-
-        {/* Detailed Advisory Card */}
-        <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <span>{currentPest.pestName}</span>
-                <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${currentPest.badgeColor}`}>
-                  {currentPest.severity}
-                </span>
-              </h3>
-              <p className="text-xs italic text-slate-500 dark:text-slate-400">Scientific Classification: {currentPest.scientificName}</p>
-            </div>
-            <div className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
-              Safety Period: <b>{currentPest.safetyPeriod}</b>
-            </div>
-          </div>
-
-          <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
-            <strong className="text-slate-900 dark:text-white">Field Visual Damage:</strong> {currentPest.symptoms}
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 space-y-1">
-              <div className="text-xs font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
-                <Droplets className="w-3.5 h-3.5 text-amber-600" />
-                <span>Verified ICAR Chemical Treatment</span>
-              </div>
-              <div className="text-xs font-medium text-amber-800 dark:text-amber-200">
-                {currentPest.chemical}
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 space-y-1">
-              <div className="text-xs font-bold text-emerald-900 dark:text-emerald-300 flex items-center gap-1.5">
-                <Sprout className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Eco-Friendly Biological Alternative</span>
-              </div>
-              <div className="text-xs font-medium text-emerald-800 dark:text-emerald-200">
-                {currentPest.organic}
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 3. HOW IT WORKS (3 SIMPLE STEPS) */}
-      {/* ========================================================================= */}
-      <section id="how-it-works" className="scroll-mt-24 p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl rounded-3xl space-y-8 relative z-10 overflow-visible">
-        <div className="text-center space-y-2">
-          <span className="badge-success text-xs font-black uppercase tracking-wider">Zero Complexity</span>
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">How AgroGuard Works</h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">3 simple steps from leaf scouting to verified agricultural treatment.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="flex flex-col items-center text-center space-y-3 p-5 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-sm">
-            <div className="w-12 h-12 rounded-full bg-emerald-600 text-white font-black text-lg flex items-center justify-center shadow-lg border border-emerald-400">
-              1
-            </div>
-            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Upload Crop Leaf Photo</h3>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-              Capture a leaf photograph directly using your phone camera or select any leaf image from your device gallery.
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center text-center space-y-3 p-5 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-sm">
-            <div className="w-12 h-12 rounded-full bg-teal-600 text-white font-black text-lg flex items-center justify-center shadow-lg border border-teal-400">
-              2
-            </div>
-            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Edge AI Pinpoints the Pest</h3>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-              In 18.5 milliseconds, YOLOv8 detects the insect, draws tight bounding boxes, and calculates severity percentage.
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center text-center space-y-3 p-5 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-sm">
-            <div className="w-12 h-12 rounded-full bg-cyan-600 text-white font-black text-lg flex items-center justify-center shadow-lg border border-cyan-400">
-              3
-            </div>
-            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Apply ICAR Verified Dosage</h3>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-              Follow certified knapsack dilution instructions and organic neem alternatives directly tailored for your field.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 4. CORE ENGINE GUARDRAILS (WHY AGROGUARD IS RELIABLE) */}
-      {/* ========================================================================= */}
-      <section id="about-section" className="space-y-6">
-        <div className="text-center space-y-2">
-          <span className="badge-success text-[11px] font-black uppercase tracking-wider">
-            Engineered For Agriculture
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-            About AgroGuard • 3 Core Agricultural Defense Guardrails
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto font-medium">
-            AgroGuard avoids the flaws of generic AI apps by implementing strict agronomic filters aligned with ICAR and NIPHM standards.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="glass-card p-6 space-y-3.5 bg-white/90 dark:bg-slate-900/80 border-slate-200 dark:border-slate-800 shadow-sm glass-card-hover rounded-2xl">
-            <div className="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center font-black">
-              <ShieldAlert className="w-6 h-6" />
-            </div>
-            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Domain Rejection Gate</h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-              Rejects selfies, vehicles, and pets as <i>"Not a Crop Leaf"</i> with 0 false alarms instead of inventing fake pests.
-            </p>
-          </div>
-
-          <div className="glass-card p-6 space-y-3.5 bg-white/90 dark:bg-slate-900/80 border-slate-200 dark:border-slate-800 shadow-sm glass-card-hover rounded-2xl">
-            <div className="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-black">
-              <CheckCircle className="w-6 h-6" />
-            </div>
-            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Healthy Leaf Detection</h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-              Disease-free leaves receive a green verification badge without recommending unnecessary toxic pesticides.
-            </p>
-          </div>
-
-          <div className="glass-card p-6 space-y-3.5 bg-white/90 dark:bg-slate-900/80 border-slate-200 dark:border-slate-800 shadow-sm glass-card-hover rounded-2xl">
-            <div className="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center font-black">
-              <Droplets className="w-6 h-6" />
-            </div>
-            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Exact Dilution Calculator</h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-              Translates active chemicals into exact milliliters per 15-liter backpack sprayer and per acre.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 5. CONTACT & ICAR HELPLINE (ACCESSED VIA NAVBAR 'CONTACT') */}
+      {/* 3. CONTACT & ICAR HELPLINE (ACCESSED VIA NAVBAR 'CONTACT') */}
       {/* ========================================================================= */}
       <section id="contact-section" className="glass-card p-8 bg-white/90 dark:bg-slate-900/80 border-slate-200 dark:border-slate-800 shadow-lg rounded-3xl space-y-6">
         <div className="text-center space-y-2">

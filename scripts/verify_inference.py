@@ -31,7 +31,7 @@ def main():
             continue
 
         im = Image.open(img_path)
-        annotated, detections, latency = ms.predict(im, crop_filter=crop, conf_threshold=0.10)
+        annotated, detections, latency, image_meta = ms.predict(im, crop_filter=crop, conf_threshold=0.10)
 
         print(f"\nTarget: {img_rel} (Selected Crop: {crop})")
         print(f"  Inference Latency: {latency} ms")
