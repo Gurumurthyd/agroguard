@@ -275,30 +275,73 @@ export default function Detection({ onDetectionComplete, farmerUser, onOpenIcarM
     const cleanStr = (s) => (s || '').replace(/\[VERIFY.*?\]/gi, '').replace(/\s+/g, ' ').trim();
 
     if (rec) {
+      const prescriptionRows = [
+        {
+          label: 'Stage 1 (Primary Eco-Cure):',
+          text: cleanStr(rec.primary_cure || rec.organic_alternative) || 'Neem Seed Kernel Extract (NSKE 5%) or Neem Oil 3000 PPM @ 3 ml/L water.',
+          labelColor: [21, 128, 61], // emerald-700
+          textColor: [22, 101, 52],
+        },
+        {
+          label: 'Action Threshold (ETL):',
+          text: cleanStr(rec.economic_threshold) || 'Apply chemical ONLY if crop foliage or pest density exceeds Economic Threshold Level (ETL).',
+          labelColor: [180, 83, 9], // amber-700
+          textColor: [146, 64, 14],
+        },
+        {
+          label: 'Stage 2 (Low-Dose Chemical):',
+          text: cleanStr(rec.pesticide_name) || 'Consult local KVK extension officer.',
+          labelColor: [15, 23, 42], // slate-900
+          textColor: [30, 41, 59],
+        },
+        {
+          label: 'Minimal Effective Dose:',
+          text: cleanStr(rec.minimal_chemical_dosage || rec.dosage) || 'Follow minimal effective knapsack dilution ratio.',
+          labelColor: [15, 23, 42],
+          textColor: [30, 41, 59],
+        },
+        {
+          label: 'Application Technique:',
+          text: cleanStr(rec.application_method) || 'Spray evenly on upper and lower leaf surfaces during early morning or evening.',
+          labelColor: [15, 23, 42],
+          textColor: [30, 41, 59],
+        },
+        {
+          label: 'Pre-Harvest Safety (PHI):',
+          text: cleanStr(rec.pre_harvest_interval || rec.safety_period || rec.waiting_period) || '14 Days Pre-Harvest Interval (PHI).',
+          labelColor: [180, 83, 9], // amber-700
+          textColor: [146, 64, 14],
+        },
+      ];
+
+      // Measure max label width dynamically to ensure labels and values never overlap
+      doc.setFontSize(8.5);
+      doc.setFont('helvetica', 'bold');
+      let maxLabelWidth = 0;
+      prescriptionRows.forEach((r) => {
+        const w = doc.getTextWidth(r.label);
+        if (w > maxLabelWidth) maxLabelWidth = w;
+      });
+
+      const labelX = margin + 5;
+      const valueX = labelX + Math.max(maxLabelWidth + 3.5, 47);
+      const wrapWidth = contentWidth - (valueX - margin) - 5;
+
+      // Wrap text lines and calculate row heights
+      doc.setFont('helvetica', 'normal');
+      const rowsWithLines = prescriptionRows.map((row, idx) => {
+        const lines = doc.splitTextToSize(row.text, wrapWidth);
+        const rowHeight = idx === prescriptionRows.length - 1
+          ? (lines.length * 4.2)
+          : Math.max(lines.length * 4.2, 5.2);
+        return { ...row, lines, rowHeight };
+      });
+
+      const totalContentHeight = rowsWithLines.reduce((sum, r) => sum + r.rowHeight, 0);
+      const totalCardHeight = 14 + totalContentHeight + 4;
+
       doc.setDrawColor(16, 185, 129); // emerald-500
       doc.setFillColor(240, 253, 244); // emerald-50
-      
-      const prescriptionStartY = y;
-      
-      // Calculate dynamic height for prescription box
-      const bioText = cleanStr(rec.primary_cure || rec.organic_alternative) || 'Neem Seed Kernel Extract (NSKE 5%) or Neem Oil 3000 PPM @ 3 ml/L water.';
-      const etlText = cleanStr(rec.economic_threshold) || 'Apply chemical ONLY if crop foliage or pest density exceeds Economic Threshold Level (ETL).';
-      const pesticideText = cleanStr(rec.pesticide_name) || 'Consult local KVK extension officer.';
-      const dosageText = cleanStr(rec.minimal_chemical_dosage || rec.dosage) || 'Follow minimal effective knapsack dilution ratio.';
-      const methodText = cleanStr(rec.application_method) || 'Spray evenly on upper and lower leaf surfaces during early morning or evening.';
-      const phiText = cleanStr(rec.pre_harvest_interval || rec.safety_period || rec.waiting_period) || '14 Days Pre-Harvest Interval (PHI).';
-
-      const wrapWidth = contentWidth - 48;
-
-      const bioLines = doc.splitTextToSize(bioText, wrapWidth);
-      const etlLines = doc.splitTextToSize(etlText, wrapWidth);
-      const pestLines = doc.splitTextToSize(pesticideText, wrapWidth);
-      const doseLines = doc.splitTextToSize(dosageText, wrapWidth);
-      const methLines = doc.splitTextToSize(methodText, wrapWidth);
-      const phiLines = doc.splitTextToSize(phiText, wrapWidth);
-
-      const totalCardHeight = 16 + (bioLines.length * 4.5) + (etlLines.length * 4.5) + (pestLines.length * 4.5) + (doseLines.length * 4.5) + (methLines.length * 4.5) + (phiLines.length * 4.5) + 20;
-
       doc.roundedRect(margin, y, contentWidth, totalCardHeight, 2.5, 2.5, 'FD');
 
       // Title Bar
@@ -307,64 +350,20 @@ export default function Detection({ onDetectionComplete, farmerUser, onOpenIcarM
       doc.setFont('helvetica', 'bold');
       doc.text('ICAR Verified Two-Stage IPM Prescription (Eco-First + Minimal Chemical)', margin + 5, y + 8);
 
-      let lineY = y + 15;
-      const labelX = margin + 5;
-      const valueX = margin + 44;
-
+      let lineY = y + 14;
       doc.setFontSize(8.5);
 
-      // Line 1: Primary Biological / Organic Cure (FIRST)
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(21, 128, 61); // emerald-700
-      doc.text('Stage 1 (Primary Eco-Cure):', labelX, lineY);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(22, 101, 52);
-      doc.text(bioLines, valueX, lineY);
-      lineY += Math.max(bioLines.length * 4.5, 5.5);
+      rowsWithLines.forEach((row) => {
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(...row.labelColor);
+        doc.text(row.label, labelX, lineY);
 
-      // Line 2: Economic Threshold (ETL)
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(180, 83, 9); // amber-700
-      doc.text('Action Threshold (ETL):', labelX, lineY);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(146, 64, 14);
-      doc.text(etlLines, valueX, lineY);
-      lineY += Math.max(etlLines.length * 4.5, 5.5);
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(...row.textColor);
+        doc.text(row.lines, valueX, lineY);
 
-      // Line 3: Minimal Chemical Pesticide
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(15, 23, 42);
-      doc.text('Stage 2 (Low-Dose Chemical):', labelX, lineY);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(30, 41, 59);
-      doc.text(pestLines, valueX, lineY);
-      lineY += Math.max(pestLines.length * 4.5, 5.5);
-
-      // Line 4: Dosage & Dilution
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(15, 23, 42);
-      doc.text('Minimal Effective Dose:', labelX, lineY);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(30, 41, 59);
-      doc.text(doseLines, valueX, lineY);
-      lineY += Math.max(doseLines.length * 4.5, 5.5);
-
-      // Line 5: Application Technique
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(15, 23, 42);
-      doc.text('Application Technique:', labelX, lineY);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(30, 41, 59);
-      doc.text(methLines, valueX, lineY);
-      lineY += Math.max(methLines.length * 4.5, 5.5);
-
-      // Line 6: Pre-Harvest Interval (PHI)
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(180, 83, 9); // amber-700
-      doc.text('Pre-Harvest Safety (PHI):', labelX, lineY);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(146, 64, 14);
-      doc.text(phiLines, valueX, lineY);
+        lineY += row.rowHeight;
+      });
 
       y += totalCardHeight + 5;
     } else {

@@ -25,6 +25,22 @@
       ],
       "id": "ICAR-IND-88076",
       "updated_at": "2026-08-07 22:34:48"
+    },
+    "avigaming51@gmail.com": {
+      "id": "ICAR-IND-5481",
+      "name": "avi",
+      "email": "avigaming51@gmail.com",
+      "phone": "8861972065",
+      "location": "shivamogga,karnataka",
+      "farmSize": "2",
+      "crops": [
+        "Rice",
+        "Cotton"
+      ],
+      "password_hash": "eac43afbe52d12b16092692661000d386da0b9e8cb7d23e9194ffd4ab1febb51",
+      "salt": "b7bb7c84c4f301e29a1eea7522a39d93",
+      "created_at": "2026-10-01 10:53:25",
+      "updated_at": "2026-10-01 10:53:25"
     }
   },
   "scans": [
