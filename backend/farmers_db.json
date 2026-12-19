@@ -41,6 +41,22 @@
       "salt": "b7bb7c84c4f301e29a1eea7522a39d93",
       "created_at": "2026-10-01 10:53:25",
       "updated_at": "2026-10-01 10:53:25"
+    },
+    "hlo@gmail.com": {
+      "id": "ICAR-IND-18332",
+      "name": "hlo",
+      "email": "hlo@gmail.com",
+      "phone": "4561237898",
+      "location": "kanakapura, karnataka",
+      "farmSize": "2",
+      "crops": [
+        "Rice",
+        "Cotton"
+      ],
+      "password_hash": "f68357f07f4d31fb0d4148cc4e474d27a69c422374a15dbc07b12529eda0f077",
+      "salt": "60980a2084d1f7ae743256e4101720a8",
+      "created_at": "2026-10-31 11:25:18",
+      "updated_at": "2026-10-31 11:25:18"
     }
   },
   "scans": [
@@ -134,6 +150,767 @@
       },
       "scan_id": "SCAN-4669",
       "timestamp": "2026-08-22 19:19:44"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Rice",
+      "pest_label": "rice_brown_planthopper",
+      "confidence": 0.985,
+      "bbox": [
+        14.0,
+        0.0,
+        448.0,
+        375.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "rice_brown_planthopper",
+        "crop": "Rice",
+        "pest_name": "Brown Planthopper (Nilaparvata lugens)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Conserve predatory wolf spiders (Lycosa pseudoannulata) & mirid bugs (Cyrtorhinus lividipennis). Spray Neem Seed Kernel Extract (NSKE 5%) or Metarhizium anisopliae @ 5 g/L. Drain field water for 3-4 days to break humid canopy microclimate.",
+        "organic_alternative": "Conserve wolf spiders & mirid bugs. Spray Neem Seed Kernel Extract (NSKE 5%) or Metarhizium anisopliae @ 5 g/L. Drain field water for 3 days.",
+        "pesticide_name": "Buprofezin 25% SC / Pymetrozine 50% WG [ICAR Green/Blue Band - Safe for Spiders]",
+        "minimal_chemical_dosage": "0.5 ml per liter of water (7.5 ml per 15L knapsack pump) \u2014 Minimal effective dosage",
+        "dosage": "Minimal Effective Dose: 0.5 ml per liter of water (7.5 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Direct foliar spray strictly at the basal stem collar where hoppers cluster. Never spray upper leaves.",
+        "economic_threshold": "Apply chemical ONLY if population exceeds 5-10 hoppers per hill; otherwise biological cure is superior.",
+        "pre_harvest_interval": "15 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-5159",
+      "timestamp": "2026-10-30 12:14:45"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Rice",
+      "pest_label": "rice_brown_planthopper",
+      "confidence": 0.985,
+      "bbox": [
+        26.0,
+        43.0,
+        500.0,
+        359.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "rice_brown_planthopper",
+        "crop": "Rice",
+        "pest_name": "Brown Planthopper (Nilaparvata lugens)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Conserve predatory wolf spiders (Lycosa pseudoannulata) & mirid bugs (Cyrtorhinus lividipennis). Spray Neem Seed Kernel Extract (NSKE 5%) or Metarhizium anisopliae @ 5 g/L. Drain field water for 3-4 days to break humid canopy microclimate.",
+        "organic_alternative": "Conserve wolf spiders & mirid bugs. Spray Neem Seed Kernel Extract (NSKE 5%) or Metarhizium anisopliae @ 5 g/L. Drain field water for 3 days.",
+        "pesticide_name": "Buprofezin 25% SC / Pymetrozine 50% WG [ICAR Green/Blue Band - Safe for Spiders]",
+        "minimal_chemical_dosage": "0.5 ml per liter of water (7.5 ml per 15L knapsack pump) \u2014 Minimal effective dosage",
+        "dosage": "Minimal Effective Dose: 0.5 ml per liter of water (7.5 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Direct foliar spray strictly at the basal stem collar where hoppers cluster. Never spray upper leaves.",
+        "economic_threshold": "Apply chemical ONLY if population exceeds 5-10 hoppers per hill; otherwise biological cure is superior.",
+        "pre_harvest_interval": "15 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-4668",
+      "timestamp": "2026-10-31 10:40:54"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Rice",
+      "pest_label": "rice_rice_leaf_folder",
+      "confidence": 0.985,
+      "bbox": [
+        84.0,
+        3.0,
+        500.0,
+        500.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "rice_rice_leaf_folder",
+        "crop": "Rice",
+        "pest_name": "Rice Leaf Folder (Cnaphalocrocis medinalis)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Release Trichogramma chilonis egg parasitoids @ 40,000/acre at weekly intervals. Spray Bacillus thuringiensis (Bt) @ 2 g/L or NSKE 5%. Drag coir rope across young crop to unroll leaves and expose larvae to sunlight & birds.",
+        "organic_alternative": "Release Trichogramma chilonis @ 40,000/acre. Spray Bacillus thuringiensis (Bt) @ 2 g/L or 5% NSKE. Drag rope across canopy.",
+        "pesticide_name": "Chlorantraniliprole 18.5% SC / Flubendiamide 39.35% SC [ICAR Low Use-Rate Chemistry]",
+        "minimal_chemical_dosage": "0.3 ml per liter of water (4.5 ml per 15L knapsack pump) \u2014 Minimal calibrated dose",
+        "dosage": "Minimal Effective Dose: 0.3 ml per liter of water (4.5 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Fine mist foliar spray with hollow-cone nozzle when folded leaves appear.",
+        "economic_threshold": "Apply chemical ONLY if leaf damage exceeds 10% in tillering or 5% at boot leaf stage.",
+        "pre_harvest_interval": "14 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-5189",
+      "timestamp": "2026-10-31 10:42:45"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Rice",
+      "pest_label": "rice_rice_leaf_folder",
+      "confidence": 0.985,
+      "bbox": [
+        132.0,
+        49.0,
+        386.0,
+        279.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "rice_rice_leaf_folder",
+        "crop": "Rice",
+        "pest_name": "Rice Leaf Folder (Cnaphalocrocis medinalis)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Release Trichogramma chilonis egg parasitoids @ 40,000/acre at weekly intervals. Spray Bacillus thuringiensis (Bt) @ 2 g/L or NSKE 5%. Drag coir rope across young crop to unroll leaves and expose larvae to sunlight & birds.",
+        "organic_alternative": "Release Trichogramma chilonis @ 40,000/acre. Spray Bacillus thuringiensis (Bt) @ 2 g/L or 5% NSKE. Drag rope across canopy.",
+        "pesticide_name": "Chlorantraniliprole 18.5% SC / Flubendiamide 39.35% SC [ICAR Low Use-Rate Chemistry]",
+        "minimal_chemical_dosage": "0.3 ml per liter of water (4.5 ml per 15L knapsack pump) \u2014 Minimal calibrated dose",
+        "dosage": "Minimal Effective Dose: 0.3 ml per liter of water (4.5 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Fine mist foliar spray with hollow-cone nozzle when folded leaves appear.",
+        "economic_threshold": "Apply chemical ONLY if leaf damage exceeds 10% in tillering or 5% at boot leaf stage.",
+        "pre_harvest_interval": "14 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-2793",
+      "timestamp": "2026-10-31 10:45:02"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Rice",
+      "pest_label": "rice_rice_leaf_folder",
+      "confidence": 0.985,
+      "bbox": [
+        54.0,
+        30.0,
+        447.0,
+        321.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "rice_rice_leaf_folder",
+        "crop": "Rice",
+        "pest_name": "Rice Leaf Folder (Cnaphalocrocis medinalis)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Release Trichogramma chilonis egg parasitoids @ 40,000/acre at weekly intervals. Spray Bacillus thuringiensis (Bt) @ 2 g/L or NSKE 5%. Drag coir rope across young crop to unroll leaves and expose larvae to sunlight & birds.",
+        "organic_alternative": "Release Trichogramma chilonis @ 40,000/acre. Spray Bacillus thuringiensis (Bt) @ 2 g/L or 5% NSKE. Drag rope across canopy.",
+        "pesticide_name": "Chlorantraniliprole 18.5% SC / Flubendiamide 39.35% SC [ICAR Low Use-Rate Chemistry]",
+        "minimal_chemical_dosage": "0.3 ml per liter of water (4.5 ml per 15L knapsack pump) \u2014 Minimal calibrated dose",
+        "dosage": "Minimal Effective Dose: 0.3 ml per liter of water (4.5 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Fine mist foliar spray with hollow-cone nozzle when folded leaves appear.",
+        "economic_threshold": "Apply chemical ONLY if leaf damage exceeds 10% in tillering or 5% at boot leaf stage.",
+        "pre_harvest_interval": "14 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-7573",
+      "timestamp": "2026-10-31 10:48:27"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Maize",
+      "pest_label": "maize_cutworm",
+      "confidence": 0.985,
+      "bbox": [
+        56.0,
+        19.0,
+        367.0,
+        439.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "maize_cutworm",
+        "crop": "Maize",
+        "pest_name": "Black Cutworm (Agrotis ipsilon)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Night collection of larvae using torchlight. Wheat bran + molasses + Bt toxic bait balls placed near plant bases in evening. Deep summer tillage.",
+        "organic_alternative": "Night collection with torchlight. Wheat bran + molasses + Bt toxic bait balls. Deep summer tillage.",
+        "pesticide_name": "Chlorantraniliprole 18.5% SC stem collar drench [ICAR Minimal Dose]",
+        "minimal_chemical_dosage": "0.3 ml per liter of water targeted strictly at soil line around stem collar",
+        "dosage": "Minimal Effective Dose: 0.3 ml per liter of water (4.5 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Stem collar drenching at dusk when cutworms emerge to feed.",
+        "economic_threshold": "Apply chemical ONLY if cut seedlings exceed 3-5% of stand.",
+        "pre_harvest_interval": "14 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-9178",
+      "timestamp": "2026-10-31 10:50:09"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Maize",
+      "pest_label": "maize_cutworm",
+      "confidence": 0.985,
+      "bbox": [
+        0.0,
+        56.0,
+        500.0,
+        270.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "maize_cutworm",
+        "crop": "Maize",
+        "pest_name": "Black Cutworm (Agrotis ipsilon)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Night collection of larvae using torchlight. Wheat bran + molasses + Bt toxic bait balls placed near plant bases in evening. Deep summer tillage.",
+        "organic_alternative": "Night collection with torchlight. Wheat bran + molasses + Bt toxic bait balls. Deep summer tillage.",
+        "pesticide_name": "Chlorantraniliprole 18.5% SC stem collar drench [ICAR Minimal Dose]",
+        "minimal_chemical_dosage": "0.3 ml per liter of water targeted strictly at soil line around stem collar",
+        "dosage": "Minimal Effective Dose: 0.3 ml per liter of water (4.5 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Stem collar drenching at dusk when cutworms emerge to feed.",
+        "economic_threshold": "Apply chemical ONLY if cut seedlings exceed 3-5% of stand.",
+        "pre_harvest_interval": "14 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-4622",
+      "timestamp": "2026-10-31 10:51:24"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Tomato",
+      "pest_label": "tomato_flea_beetle",
+      "confidence": 0.4323,
+      "bbox": [
+        38.4,
+        409.6,
+        201.3,
+        498.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "tomato_flea_beetle",
+        "crop": "Tomato",
+        "pest_name": "Tomato Flea Beetle (Epitrix cucumeris)",
+        "confidence": 0.4323,
+        "required_threshold": 0.2,
+        "primary_cure": "Floating row covers over seedling beds. Yellow sticky cards @ 15/acre. Spray 5% NSKE or Kaolin clay slurry (Surround WP) @ 20 g/L. Diatomaceous earth ring around stem collars.",
+        "organic_alternative": "Row covers over seedlings. Yellow sticky cards. Spray 5% NSKE or Kaolin clay slurry @ 20 g/L.",
+        "pesticide_name": "Spinosad 45% SC / Minimal Thiamethoxam 25% WG [ICAR Minimal Dose]",
+        "minimal_chemical_dosage": "0.25 ml/g per liter of water (3.5 ml/g per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.25 ml/g per liter of water (3.5 ml/g per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Foliar spray when shot-hole leaf perforations appear on seedlings.",
+        "economic_threshold": "Apply chemical ONLY if flea beetles exceed 2-4 per seedling.",
+        "pre_harvest_interval": "3 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-7128",
+      "timestamp": "2026-10-31 11:01:57"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Tomato",
+      "pest_label": "tomato_flea_beetle",
+      "confidence": 0.985,
+      "bbox": [
+        0.0,
+        0.0,
+        198.0,
+        500.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "tomato_flea_beetle",
+        "crop": "Tomato",
+        "pest_name": "Tomato Flea Beetle (Epitrix cucumeris)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Floating row covers over seedling beds. Yellow sticky cards @ 15/acre. Spray 5% NSKE or Kaolin clay slurry (Surround WP) @ 20 g/L. Diatomaceous earth ring around stem collars.",
+        "organic_alternative": "Row covers over seedlings. Yellow sticky cards. Spray 5% NSKE or Kaolin clay slurry @ 20 g/L.",
+        "pesticide_name": "Spinosad 45% SC / Minimal Thiamethoxam 25% WG [ICAR Minimal Dose]",
+        "minimal_chemical_dosage": "0.25 ml/g per liter of water (3.5 ml/g per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.25 ml/g per liter of water (3.5 ml/g per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Foliar spray when shot-hole leaf perforations appear on seedlings.",
+        "economic_threshold": "Apply chemical ONLY if flea beetles exceed 2-4 per seedling.",
+        "pre_harvest_interval": "3 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-6300",
+      "timestamp": "2026-10-31 11:03:36"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Cotton",
+      "pest_label": "Healthy Leaf (No Pests)",
+      "confidence": 1.0,
+      "bbox": [],
+      "recommendation": {
+        "pesticide_name": "Healthy Crop \u2014 Continue standard maintenance"
+      },
+      "scan_id": "SCAN-4913",
+      "timestamp": "2026-10-31 11:05:44"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Cotton",
+      "pest_label": "cotton_pink_bollworm",
+      "confidence": 0.8703,
+      "bbox": [
+        0.0,
+        120.0,
+        226.0,
+        498.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "cotton_pink_bollworm",
+        "crop": "Cotton",
+        "pest_name": "Pink Bollworm (Pectinophora gossypiella)",
+        "confidence": 0.8703,
+        "required_threshold": 0.2,
+        "primary_cure": "Install sex pheromone traps (Pectino-lure) @ 8-10/acre for male moth trapping. Release Trichogrammatoidea bactrae egg parasitoids @ 40,000/acre. Spray NSKE 5% or Beauveria bassiana @ 5 g/L. Shred and terminate cotton stalks after final picking.",
+        "organic_alternative": "Install sex pheromone traps @ 8-10/acre. Release Trichogrammatoidea bactrae @ 40,000/acre. Spray 5% NSKE. Terminate stalks after harvest.",
+        "pesticide_name": "Chlorantraniliprole 18.5% SC / Emamectin Benzoate 5% SG [ICAR Green Band Minimal Dose]",
+        "minimal_chemical_dosage": "0.3 ml or 0.4 g per liter of water (4.5 ml or 6 g per 15L pump) \u2014 Minimal calibrated dose",
+        "dosage": "Minimal Effective Dose: 0.3 ml per liter of water (4.5 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Foliar spray targeted at squares and young green bolls during peak flowering.",
+        "economic_threshold": "Apply chemical ONLY if trap catches exceed 8 moths/trap/night for 3 consecutive days or 10% rosette flowers.",
+        "pre_harvest_interval": "14 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-4555",
+      "timestamp": "2026-10-31 11:05:54"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Cotton",
+      "pest_label": "cotton_grasshopper",
+      "confidence": 0.8038,
+      "bbox": [
+        0.0,
+        0.0,
+        375.0,
+        500.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "cotton_grasshopper",
+        "crop": "Cotton",
+        "pest_name": "Grasshopper / Rice Grasshopper (Hieroglyphus banian)",
+        "confidence": 0.8038,
+        "required_threshold": 0.2,
+        "primary_cure": "Summer ploughing of field bunds to destroy egg pods. Trim weed grasses along borders. Apply Metarhizium anisopliae @ 5 g/L. Sweep net in dawn hours.",
+        "organic_alternative": "Summer ploughing of bunds. Trim border grasses. Apply Metarhizium anisopliae @ 5 g/L. Morning net sweeping.",
+        "pesticide_name": "Spinosad 45% SC / Minimal Flubendiamide 39.35% SC [ICAR Approved]",
+        "minimal_chemical_dosage": "0.25 ml per liter of water (3.5 ml per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.25 ml per liter of water (3.5 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Spray field bunds and border rows where nymphs hatch.",
+        "economic_threshold": "Apply chemical ONLY if grasshoppers exceed 2 per square meter.",
+        "pre_harvest_interval": "10 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-8468",
+      "timestamp": "2026-10-31 11:06:18"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Cotton",
+      "pest_label": "cotton_pink_bollworm",
+      "confidence": 0.8872,
+      "bbox": [
+        0.0,
+        54.0,
+        480.0,
+        355.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "cotton_pink_bollworm",
+        "crop": "Cotton",
+        "pest_name": "Pink Bollworm (Pectinophora gossypiella)",
+        "confidence": 0.8872,
+        "required_threshold": 0.2,
+        "primary_cure": "Install sex pheromone traps (Pectino-lure) @ 8-10/acre for male moth trapping. Release Trichogrammatoidea bactrae egg parasitoids @ 40,000/acre. Spray NSKE 5% or Beauveria bassiana @ 5 g/L. Shred and terminate cotton stalks after final picking.",
+        "organic_alternative": "Install sex pheromone traps @ 8-10/acre. Release Trichogrammatoidea bactrae @ 40,000/acre. Spray 5% NSKE. Terminate stalks after harvest.",
+        "pesticide_name": "Chlorantraniliprole 18.5% SC / Emamectin Benzoate 5% SG [ICAR Green Band Minimal Dose]",
+        "minimal_chemical_dosage": "0.3 ml or 0.4 g per liter of water (4.5 ml or 6 g per 15L pump) \u2014 Minimal calibrated dose",
+        "dosage": "Minimal Effective Dose: 0.3 ml per liter of water (4.5 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Foliar spray targeted at squares and young green bolls during peak flowering.",
+        "economic_threshold": "Apply chemical ONLY if trap catches exceed 8 moths/trap/night for 3 consecutive days or 10% rosette flowers.",
+        "pre_harvest_interval": "14 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-4133",
+      "timestamp": "2026-10-31 11:06:34"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Cotton",
+      "pest_label": "cotton_grey_weevil",
+      "confidence": 0.985,
+      "bbox": [
+        8.0,
+        29.0,
+        500.0,
+        309.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "cotton_grey_weevil",
+        "crop": "Cotton",
+        "pest_name": "Cotton Grey Weevil (Myllocerus undecimpustulatus)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Deep summer ploughing to destroy pupae. Shake plants over cloth in early morning to collect weevils. Spray 5% NSKE. Drench soil with Metarhizium anisopliae @ 5 g/L.",
+        "organic_alternative": "Summer deep ploughing. Morning shake-collection over cloth. Spray 5% NSKE. Apply Metarhizium anisopliae.",
+        "pesticide_name": "Spinosad 45% SC / Indoxacarb 14.5% SC [ICAR Minimal Dose]",
+        "minimal_chemical_dosage": "0.3 ml per liter of water (4.5 ml per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.3 ml per liter of water (4.5 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Foliar spray when leaf notching begins on seedling margins.",
+        "economic_threshold": "Apply chemical ONLY if leaf margin notching exceeds 10% in seedling stage.",
+        "pre_harvest_interval": "14 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-9425",
+      "timestamp": "2026-10-31 11:06:59"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Cotton",
+      "pest_label": "cotton_cotton_aphid",
+      "confidence": 0.8241,
+      "bbox": [
+        0.0,
+        0.0,
+        375.0,
+        500.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "cotton_cotton_aphid",
+        "crop": "Cotton",
+        "pest_name": "Cotton Aphid (Aphis gossypii)",
+        "confidence": 0.8241,
+        "required_threshold": 0.2,
+        "primary_cure": "Conserve ladybird beetles (Coccinella septempunctata) and syrphid fly maggots. Install yellow sticky traps @ 15/acre. Spray Neem oil 3000 ppm @ 3 ml/L or Verticillium lecanii @ 5 g/L. Avoid excessive nitrogen fertilizer.",
+        "organic_alternative": "Install yellow sticky traps @ 15/acre. Conserve ladybird beetles. Spray Neem oil 3000 ppm @ 3 ml/L or Verticillium lecanii @ 5 g/L.",
+        "pesticide_name": "Flonicamid 50% WG / Thiamethoxam 25% WG [ICAR Low Use-Rate Sucking Chemistries]",
+        "minimal_chemical_dosage": "0.3 g per liter of water (4.5 g per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.3 g per liter of water (4.5 g per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Spray underside of leaves where aphid colonies cluster.",
+        "economic_threshold": "Apply chemical ONLY if leaf curling and honey-dew sooty mold exceed 10% of plants.",
+        "pre_harvest_interval": "14 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-4130",
+      "timestamp": "2026-10-31 11:07:34"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Cotton",
+      "pest_label": "Not a Crop Leaf (Unrelated Image)",
+      "confidence": 1.0,
+      "bbox": [],
+      "recommendation": {
+        "pesticide_name": "Non-Crop Image \u2014 No spray needed"
+      },
+      "scan_id": "SCAN-5961",
+      "timestamp": "2026-10-31 11:07:45"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Cotton",
+      "pest_label": "Not a Crop Leaf (Unrelated Image)",
+      "confidence": 1.0,
+      "bbox": [],
+      "recommendation": {
+        "pesticide_name": "Non-Crop Image \u2014 No spray needed"
+      },
+      "scan_id": "SCAN-5009",
+      "timestamp": "2026-10-31 11:07:55"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Cotton",
+      "pest_label": "cotton_leaf_roller",
+      "confidence": 0.8269,
+      "bbox": [
+        0.0,
+        0.0,
+        375.0,
+        500.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "cotton_leaf_roller",
+        "crop": "Cotton",
+        "pest_name": "Cotton Leaf Roller (Sylepta derogata)",
+        "confidence": 0.8269,
+        "required_threshold": 0.2,
+        "primary_cure": "Handpick and crush rolled leaves in early morning. Release Trichogramma chilonis @ 40,000/acre. Spray Bacillus thuringiensis (Bt) @ 2 g/L.",
+        "organic_alternative": "Handpick and destroy trumpet leaf rolls. Release Trichogramma chilonis @ 40,000/acre. Spray Bt @ 2 g/L.",
+        "pesticide_name": "Emamectin Benzoate 5% SG / Chlorantraniliprole 18.5% SC [ICAR Minimal Dose]",
+        "minimal_chemical_dosage": "0.35 g per liter of water (5 g per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.35 g per liter of water (5 g per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Foliar spray when leaf rolls are first noticed.",
+        "economic_threshold": "Apply chemical ONLY if leaf rolling exceeds 10% of plants.",
+        "pre_harvest_interval": "10 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-9637",
+      "timestamp": "2026-10-31 11:08:09"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Cotton",
+      "pest_label": "Not a Crop Leaf (Unrelated Image)",
+      "confidence": 1.0,
+      "bbox": [],
+      "recommendation": {
+        "pesticide_name": "Non-Crop Image \u2014 No spray needed"
+      },
+      "scan_id": "SCAN-12",
+      "timestamp": "2026-10-31 11:08:30"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Cotton",
+      "pest_label": "cotton_grasshopper",
+      "confidence": 0.8863,
+      "bbox": [
+        129.0,
+        0.0,
+        389.0,
+        334.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "cotton_grasshopper",
+        "crop": "Cotton",
+        "pest_name": "Grasshopper / Rice Grasshopper (Hieroglyphus banian)",
+        "confidence": 0.8863,
+        "required_threshold": 0.2,
+        "primary_cure": "Summer ploughing of field bunds to destroy egg pods. Trim weed grasses along borders. Apply Metarhizium anisopliae @ 5 g/L. Sweep net in dawn hours.",
+        "organic_alternative": "Summer ploughing of bunds. Trim border grasses. Apply Metarhizium anisopliae @ 5 g/L. Morning net sweeping.",
+        "pesticide_name": "Spinosad 45% SC / Minimal Flubendiamide 39.35% SC [ICAR Approved]",
+        "minimal_chemical_dosage": "0.25 ml per liter of water (3.5 ml per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.25 ml per liter of water (3.5 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Spray field bunds and border rows where nymphs hatch.",
+        "economic_threshold": "Apply chemical ONLY if grasshoppers exceed 2 per square meter.",
+        "pre_harvest_interval": "10 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-1783",
+      "timestamp": "2026-10-31 11:08:41"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Cotton",
+      "pest_label": "cotton_leaf_roller",
+      "confidence": 0.8906,
+      "bbox": [
+        21.0,
+        59.0,
+        457.0,
+        287.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "cotton_leaf_roller",
+        "crop": "Cotton",
+        "pest_name": "Cotton Leaf Roller (Sylepta derogata)",
+        "confidence": 0.8906,
+        "required_threshold": 0.2,
+        "primary_cure": "Handpick and crush rolled leaves in early morning. Release Trichogramma chilonis @ 40,000/acre. Spray Bacillus thuringiensis (Bt) @ 2 g/L.",
+        "organic_alternative": "Handpick and destroy trumpet leaf rolls. Release Trichogramma chilonis @ 40,000/acre. Spray Bt @ 2 g/L.",
+        "pesticide_name": "Emamectin Benzoate 5% SG / Chlorantraniliprole 18.5% SC [ICAR Minimal Dose]",
+        "minimal_chemical_dosage": "0.35 g per liter of water (5 g per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.35 g per liter of water (5 g per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Foliar spray when leaf rolls are first noticed.",
+        "economic_threshold": "Apply chemical ONLY if leaf rolling exceeds 10% of plants.",
+        "pre_harvest_interval": "10 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-240",
+      "timestamp": "2026-10-31 11:09:00"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Rice",
+      "pest_label": "rice_caseworm",
+      "confidence": 0.985,
+      "bbox": [
+        21.0,
+        59.0,
+        457.0,
+        287.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "rice_caseworm",
+        "crop": "Rice",
+        "pest_name": "Rice Caseworm (Nymphula depunctalis)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Drain field water for 48 hours. Drag coir rope across canopy to dislodge cases into mud where larvae die in sun. Apply Neem cake to standing water.",
+        "organic_alternative": "Drain water for 48 hours. Drag coir rope across canopy to dislodge cases. Apply Neem cake.",
+        "pesticide_name": "Flubendiamide 39.35% SC / Spinosad 45% SC [ICAR Modern Chemistry]",
+        "minimal_chemical_dosage": "0.2 ml per liter of water (3 ml per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.2 ml per liter of water (3 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Foliar spray after draining field water.",
+        "economic_threshold": "Apply chemical ONLY if damage exceeds 2 damaged leaves per hill with floating tubular cases.",
+        "pre_harvest_interval": "14 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-1845",
+      "timestamp": "2026-10-31 11:09:11"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Rice",
+      "pest_label": "rice_hispa",
+      "confidence": 0.985,
+      "bbox": [
+        211.0,
+        0.0,
+        292.0,
+        351.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "rice_hispa",
+        "crop": "Rice",
+        "pest_name": "Rice Hispa (Dicladispa armigera)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Clip leaf tips containing grubs before transplanting. Sweep net adults during early morning. Conserve Eulophid parasitoids. Spray Neem oil 3000 ppm @ 3 ml/L or 5% NSKE.",
+        "organic_alternative": "Clip seedling tips before planting. Sweep net adults in morning. Spray Neem oil 3000 ppm @ 3 ml/L.",
+        "pesticide_name": "Flubendiamide 39.35% SC / Indoxacarb 14.5% SC [ICAR Low-Toxicity Alternative]",
+        "minimal_chemical_dosage": "0.25 ml per liter of water (3.5 ml per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.25 ml per liter of water (3.5 ml per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Foliar spray targeted on young leaves showing white scraping blister lines.",
+        "economic_threshold": "Apply chemical ONLY if damage exceeds 1 adult or 1-2 damaged leaves per hill.",
+        "pre_harvest_interval": "14 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-6028",
+      "timestamp": "2026-10-31 11:15:26"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Tomato",
+      "pest_label": "tomato_flea_beetle",
+      "confidence": 0.3308,
+      "bbox": [
+        269.9,
+        358.8,
+        374.1,
+        498.9
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "tomato_flea_beetle",
+        "crop": "Tomato",
+        "pest_name": "Tomato Flea Beetle (Epitrix cucumeris)",
+        "confidence": 0.3308,
+        "required_threshold": 0.2,
+        "primary_cure": "Floating row covers over seedling beds. Yellow sticky cards @ 15/acre. Spray 5% NSKE or Kaolin clay slurry (Surround WP) @ 20 g/L. Diatomaceous earth ring around stem collars.",
+        "organic_alternative": "Row covers over seedlings. Yellow sticky cards. Spray 5% NSKE or Kaolin clay slurry @ 20 g/L.",
+        "pesticide_name": "Spinosad 45% SC / Minimal Thiamethoxam 25% WG [ICAR Minimal Dose]",
+        "minimal_chemical_dosage": "0.25 ml/g per liter of water (3.5 ml/g per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.25 ml/g per liter of water (3.5 ml/g per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Foliar spray when shot-hole leaf perforations appear on seedlings.",
+        "economic_threshold": "Apply chemical ONLY if flea beetles exceed 2-4 per seedling.",
+        "pre_harvest_interval": "3 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-6597",
+      "timestamp": "2026-10-31 11:17:16"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Tomato",
+      "pest_label": "tomato_armyworm",
+      "confidence": 0.985,
+      "bbox": [
+        13.0,
+        0.0,
+        305.0,
+        500.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "tomato_armyworm",
+        "crop": "Tomato",
+        "pest_name": "Tomato Armyworm (Spodoptera exigua)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Pheromone traps @ 5/acre. Collect and destroy leaf clusters with young caterpillars. Spray Bt @ 2 g/L or Beauveria bassiana @ 5 g/L.",
+        "organic_alternative": "Install pheromone traps @ 5/acre. Collect clustered larvae. Spray Bt @ 2 g/L or Beauveria bassiana @ 5 g/L.",
+        "pesticide_name": "Emamectin Benzoate 5% SG / Chlorantraniliprole 18.5% SC [ICAR Minimal Dose]",
+        "minimal_chemical_dosage": "0.35 g per liter of water (5 g per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.35 g per liter of water (5 g per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Foliar spray in late afternoon.",
+        "economic_threshold": "Apply chemical ONLY if caterpillars exceed 1 per plant or 5% foliage loss.",
+        "pre_harvest_interval": "3 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-5121",
+      "timestamp": "2026-10-31 11:20:35"
+    },
+    {
+      "farmer_id": "ICAR-IND-10390",
+      "crop": "Tomato",
+      "pest_label": "tomato_armyworm",
+      "confidence": 0.985,
+      "bbox": [
+        0.0,
+        0.0,
+        370.0,
+        375.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "tomato_armyworm",
+        "crop": "Tomato",
+        "pest_name": "Tomato Armyworm (Spodoptera exigua)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Pheromone traps @ 5/acre. Collect and destroy leaf clusters with young caterpillars. Spray Bt @ 2 g/L or Beauveria bassiana @ 5 g/L.",
+        "organic_alternative": "Install pheromone traps @ 5/acre. Collect clustered larvae. Spray Bt @ 2 g/L or Beauveria bassiana @ 5 g/L.",
+        "pesticide_name": "Emamectin Benzoate 5% SG / Chlorantraniliprole 18.5% SC [ICAR Minimal Dose]",
+        "minimal_chemical_dosage": "0.35 g per liter of water (5 g per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.35 g per liter of water (5 g per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Foliar spray in late afternoon.",
+        "economic_threshold": "Apply chemical ONLY if caterpillars exceed 1 per plant or 5% foliage loss.",
+        "pre_harvest_interval": "3 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-6123",
+      "timestamp": "2026-10-31 11:22:16"
+    },
+    {
+      "farmer_id": "ICAR-IND-18332",
+      "crop": "Tomato",
+      "pest_label": "tomato_armyworm",
+      "confidence": 0.985,
+      "bbox": [
+        0.0,
+        0.0,
+        379.0,
+        500.0
+      ],
+      "recommendation": {
+        "status": "RECOMMENDED",
+        "pest_label": "tomato_armyworm",
+        "crop": "Tomato",
+        "pest_name": "Tomato Armyworm (Spodoptera exigua)",
+        "confidence": 0.985,
+        "required_threshold": 0.2,
+        "primary_cure": "Pheromone traps @ 5/acre. Collect and destroy leaf clusters with young caterpillars. Spray Bt @ 2 g/L or Beauveria bassiana @ 5 g/L.",
+        "organic_alternative": "Install pheromone traps @ 5/acre. Collect clustered larvae. Spray Bt @ 2 g/L or Beauveria bassiana @ 5 g/L.",
+        "pesticide_name": "Emamectin Benzoate 5% SG / Chlorantraniliprole 18.5% SC [ICAR Minimal Dose]",
+        "minimal_chemical_dosage": "0.35 g per liter of water (5 g per 15L knapsack pump)",
+        "dosage": "Minimal Effective Dose: 0.35 g per liter of water (5 g per 15L pump) [VERIFY WITH ICAR GUIDELINES]",
+        "application_method": "Foliar spray in late afternoon.",
+        "economic_threshold": "Apply chemical ONLY if caterpillars exceed 1 per plant or 5% foliage loss.",
+        "pre_harvest_interval": "3 days before harvest.",
+        "disclaimer": "IMPORTANT: Prioritize Stage 1 Biological / Organic Cures. Apply chemical pesticides only when pest population exceeds the Economic Threshold Level (ETL). Always verify exact dosages with local ICAR / Krishi Vigyan Kendra (KVK) extension officers."
+      },
+      "scan_id": "SCAN-1858",
+      "timestamp": "2026-10-31 11:55:51"
     }
   ],
   "otps": {},

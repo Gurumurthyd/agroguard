@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { 
   Sprout, ShieldCheck, Zap, Layers, ArrowRight, Activity, Cpu, 
   Sun, CloudRain, AlertTriangle, UserCheck, Search, FileText, Droplets, Wind,
-  TrendingUp, BarChart2, ShieldAlert, PhoneCall, Calendar, CheckSquare,
-  Thermometer, Compass, Sparkles, BookOpen, Clock, FileDown
+  TrendingUp, BarChart2, ShieldAlert,
+  Thermometer, Compass, Sparkles, FileDown
 } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 
@@ -459,97 +459,7 @@ export default function Dashboard({ setActiveTab, farmerUser, onOpenAuthModal })
       </div>
 
       {/* ========================================================================= */}
-      {/* 6. FARMER'S FIELD CHECKLIST & ICAR ORGANIC CHEAT SHEET */}
-      {/* ========================================================================= */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        
-        {/* Left: Daily Agronomic Scouting Checklist */}
-        <div className="glass-card p-6 bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-md rounded-3xl space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-            <div className="flex items-center gap-2">
-              <CheckSquare className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                Farmer's Field Inspection Checklist
-              </h3>
-            </div>
-            <span className="badge-success text-[10px] font-bold">Standard Protocol</span>
-          </div>
-
-          <div className="space-y-3 text-xs text-slate-700 dark:text-slate-300">
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60">
-              <Clock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-slate-900 dark:text-white">Morning Scouting (6:00 AM – 8:30 AM):</strong>
-                <p className="text-slate-600 dark:text-slate-400 text-[11px] mt-0.5">Inspect leaf undersides and stem collars while dew is drying and insects are resting.</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60">
-              <Wind className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-slate-900 dark:text-white">Safe Spray Threshold (&lt;10 km/h Wind):</strong>
-                <p className="text-slate-600 dark:text-slate-400 text-[11px] mt-0.5">Never spray in strong wind or during midday sun (&gt;32°C) to prevent evaporation and chemical drift.</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60">
-              <Calendar className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-slate-900 dark:text-white">Pre-Harvest Interval (PHI) Compliance:</strong>
-                <p className="text-slate-600 dark:text-slate-400 text-[11px] mt-0.5">Cease all synthetic pesticide applications at least 14 days prior to harvest to guarantee zero toxic residue.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right: ICAR Organic Preparation Cheat Sheet */}
-        <div className="glass-card p-6 bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-md rounded-3xl space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-            <div className="flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-teal-600 dark:text-teal-400" />
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                ICAR Organic Biological Formulations
-              </h3>
-            </div>
-            <span className="badge-success text-[10px] font-bold">Eco-Friendly</span>
-          </div>
-
-          <div className="space-y-3 text-xs text-slate-700 dark:text-slate-300">
-            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
-              <div className="font-extrabold text-emerald-900 dark:text-emerald-300">
-                Neem Seed Kernel Extract (NSKE 5%) Formulation:
-              </div>
-              <p className="text-[11px] text-emerald-800 dark:text-emerald-200">
-                Pound 500g of mature neem seeds. Soak in 10 liters of water overnight. Filter through muslin cloth and add 10g of soap nut powder as surfactant. Repels leafminers, aphids, and whiteflies.
-              </p>
-            </div>
-
-            <div className="p-3 rounded-xl bg-teal-500/10 border border-teal-500/20 space-y-1">
-              <div className="font-extrabold text-teal-900 dark:text-teal-300">
-                Trichogramma Parasitoid Wasps Release:
-              </div>
-              <p className="text-[11px] text-teal-800 dark:text-teal-200">
-                Staple 20,000 parasitized eggs/acre under foliage during evening hours. Natural egg parasitoids that destroy bollworms and armyworms before they hatch.
-              </p>
-            </div>
-
-            {/* Kisan Call Center Helpline */}
-            <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <PhoneCall className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
-                <div>
-                  <div className="font-extrabold text-xs text-slate-900 dark:text-white">Govt. Kisan Call Center (Toll-Free)</div>
-                  <div className="text-[11px] font-mono text-cyan-700 dark:text-cyan-400 font-black">1800-180-1551 (6 AM – 10 PM)</div>
-                </div>
-              </div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">ICAR / MoA&FW</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* 7. MODEL METRICS & CLASS DISTRIBUTION */}
+      {/* 5. MODEL METRICS & CLASS DISTRIBUTION */}
       {/* ========================================================================= */}
       <div className="glass-card p-6 space-y-4 bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 gap-2">
