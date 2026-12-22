@@ -109,7 +109,8 @@ class ScanLogRequest(BaseModel):
     recommendation: Optional[Dict[str, Any]] = None
 
 # Static Mounts
-for path_name, path_obj in [("reports", Path("reports")), ("sample_images", Path("sample_images"))]:
+reports_dir = Path("reports") if Path("reports").exists() else Path("frontend/public/reports")
+for path_name, path_obj in [("reports", reports_dir), ("sample_images", Path("sample_images"))]:
     if path_obj.exists():
         app.mount(f"/{path_name}", StaticFiles(directory=str(path_obj)), name=path_name)
 
@@ -357,6 +358,8 @@ def get_model_status():
 def get_analytics():
     p = Path("reports/training_metrics.json")
     if not p.exists():
+        p = Path("frontend/public/reports/training_metrics.json")
+    if not p.exists():
         raise HTTPException(status_code=503, detail="No measured metrics available.")
     return json.loads(p.read_text(encoding="utf-8"))
 
@@ -446,7 +449,7 @@ def chat_with_agronomist_stream(req: ChatRequest):
 # -------------------------------------------------------------------
 @app.post("/api/farmer/profile")
 def save_farmer_profile(req: FarmerProfileRequest):
-    return {"status": "success", "farmer": db_service.save_farmer_profile(req.dict())}
+    return {"status": "success", "farmer": db_service.save_farmer_profile(req.model_dump())}
 
 @app.post("/api/farmer/login")
 def login_farmer(req: FarmerLoginRequest):
@@ -464,7 +467,7 @@ def get_farmer_profile(phone: str):
 
 @app.post("/api/farmer/scan")
 def save_scan_log(req: ScanLogRequest):
-    return {"status": "success", "scan": db_service.save_scan_log(req.dict())}
+    return {"status": "success", "scan": db_service.save_scan_log(req.model_dump())}
 
 @app.get("/api/farmer/scan-history/{farmer_id}")
 def get_farmer_scan_history(farmer_id: str):

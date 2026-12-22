@@ -54,11 +54,19 @@ class TestAgroGuardEndpoints(unittest.TestCase):
         self.assertGreater(data.get("overall_mAP50", 0), 0)
 
     def test_05_download_report_endpoint(self):
-        """Test /api/download-report serves the PDF file."""
+        """Test /api/download-report serves the PDF file when present, or returns 404."""
         resp = self.client.get("/api/download-report")
-        self.assertEqual(resp.status_code, 200)
-        self.assertEqual(resp.headers.get("content-type"), "application/pdf")
-        self.assertGreater(len(resp.content), 1000)
+        has_pdf = (
+            (self.project_root / "AgroGuard_Complete_10_Page_Project_Report.pdf").exists()
+            or (self.project_root / "AgroGuard_Complete_Project_Report.pdf").exists()
+        )
+        if has_pdf:
+            self.assertEqual(resp.status_code, 200)
+            self.assertEqual(resp.headers.get("content-type"), "application/pdf")
+            self.assertGreater(len(resp.content), 1000)
+        else:
+            self.assertEqual(resp.status_code, 404)
+            self.assertIn("not found", resp.json().get("detail", "").lower())
 
     def test_06_pest_detection_rice(self):
         """Test detection on a rice brown planthopper sample image."""

@@ -57,6 +57,72 @@
       "salt": "60980a2084d1f7ae743256e4101720a8",
       "created_at": "2026-10-31 11:25:18",
       "updated_at": "2026-10-31 11:25:18"
+    },
+    "testfarmer_37070490@example.com": {
+      "id": "ICAR-IND-70586",
+      "name": "Kishan Rao",
+      "email": "testfarmer_37070490@example.com",
+      "phone": "9037070490",
+      "location": "Telangana",
+      "farmSize": "10 Acres",
+      "crops": [
+        "Rice",
+        "Cotton"
+      ],
+      "password_hash": "880d8e3a5c2ef4c3182f26de5110de2b79a0b3c46e5d806cddb3e2c9b32c86cf",
+      "salt": "06505812918b9e97b39db6e35c95e885",
+      "created_at": "2026-12-22 16:27:50",
+      "updated_at": "2026-12-22 16:27:50"
+    },
+    "suresh@example.com": {
+      "name": "Suresh",
+      "email": "suresh@example.com",
+      "phone": "+919999999999",
+      "id": "ICAR-IND-25687",
+      "updated_at": "2026-12-22 16:32:05"
+    },
+    "ramesh@example.com": {
+      "name": "Ramesh Kumar",
+      "email": "ramesh@example.com",
+      "phone": "+919876543210",
+      "location": "Punjab",
+      "farmSize": "5 Acres",
+      "id": "ICAR-IND-25764",
+      "updated_at": "2026-12-22 16:32:05",
+      "password_hash": "hash123",
+      "salt": "salt123"
+    },
+    "testfarmer_37264509@example.com": {
+      "id": "ICAR-IND-64611",
+      "name": "Kishan Rao",
+      "email": "testfarmer_37264509@example.com",
+      "phone": "9037264509",
+      "location": "Telangana",
+      "farmSize": "10 Acres",
+      "crops": [
+        "Rice",
+        "Cotton"
+      ],
+      "password_hash": "99deef7af1575c21452037e563da081698a736de809fb5b6fc27fab9038a3df7",
+      "salt": "88ff0c751865d68fc59022bf57a95f57",
+      "created_at": "2026-12-22 16:31:04",
+      "updated_at": "2026-12-22 16:31:04"
+    },
+    "testfarmer_37325273@example.com": {
+      "id": "ICAR-IND-25377",
+      "name": "Kishan Rao",
+      "email": "testfarmer_37325273@example.com",
+      "phone": "9037325273",
+      "location": "Telangana",
+      "farmSize": "10 Acres",
+      "crops": [
+        "Rice",
+        "Cotton"
+      ],
+      "password_hash": "564b04d5f8b45d814756bc714a6064fc1fa056f046c249c1cd8b4a4c115df1d4",
+      "salt": "2e206676bb95b2dd3cca463e34a75c13",
+      "created_at": "2026-12-22 16:32:05",
+      "updated_at": "2026-12-22 16:32:05"
     }
   },
   "scans": [
@@ -911,8 +977,97 @@
       },
       "scan_id": "SCAN-1858",
       "timestamp": "2026-10-31 11:55:51"
+    },
+    {
+      "farmer_id": "TEST-FARMER-99",
+      "crop": "Rice",
+      "pest_label": "rice_brown_planthopper",
+      "confidence": 0.985,
+      "bbox": [
+        10.0,
+        20.0,
+        100.0,
+        200.0
+      ],
+      "recommendation": {
+        "pesticide_name": "Imidacloprid"
+      },
+      "scan_id": "SCAN-765",
+      "timestamp": "2026-12-22 16:27:50"
+    },
+    {
+      "farmer_id": "ICAR-IND-70871",
+      "crop": "Rice",
+      "pest_label": "rice_brown_planthopper",
+      "confidence": 0.92,
+      "status": "RECOMMENDED",
+      "scan_id": "SCAN-877",
+      "timestamp": "2026-12-22 16:27:50"
+    },
+    {
+      "farmer_id": "TEST-FARMER-99",
+      "crop": "Rice",
+      "pest_label": "rice_brown_planthopper",
+      "confidence": 0.985,
+      "bbox": [
+        10.0,
+        20.0,
+        100.0,
+        200.0
+      ],
+      "recommendation": {
+        "pesticide_name": "Imidacloprid"
+      },
+      "scan_id": "SCAN-4770",
+      "timestamp": "2026-12-22 16:31:04"
+    },
+    {
+      "farmer_id": "ICAR-IND-64836",
+      "crop": "Rice",
+      "pest_label": "rice_brown_planthopper",
+      "confidence": 0.92,
+      "status": "RECOMMENDED",
+      "scan_id": "SCAN-4839",
+      "timestamp": "2026-12-22 16:31:04"
+    },
+    {
+      "farmer_id": "TEST-FARMER-99",
+      "crop": "Rice",
+      "pest_label": "rice_brown_planthopper",
+      "confidence": 0.985,
+      "bbox": [
+        10.0,
+        20.0,
+        100.0,
+        200.0
+      ],
+      "recommendation": {
+        "pesticide_name": "Imidacloprid"
+      },
+      "scan_id": "SCAN-5618",
+      "timestamp": "2026-12-22 16:32:05"
+    },
+    {
+      "farmer_id": "ICAR-IND-25687",
+      "crop": "Rice",
+      "pest_label": "rice_brown_planthopper",
+      "confidence": 0.92,
+      "status": "RECOMMENDED",
+      "scan_id": "SCAN-5693",
+      "timestamp": "2026-12-22 16:32:05"
     }
   ],
   "otps": {},
-  "rate_limits": {}
+  "rate_limits": {
+    "nonexistent.user99@agrotest.org": [
+      1797937071.2662687,
+      1797937265.2184486,
+      1797937326.1361294
+    ],
+    "test.lifecycle.farmer@agrotest.org": [
+      1797937071.3054326,
+      1797937265.2648764,
+      1797937326.1902523
+    ]
+  }
 }
